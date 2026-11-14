@@ -1,0 +1,13 @@
+/* ──────────────────────────────────────────────────────────────────────────
+   TRAVODIAS TOURS & TRAVELS — MASTER STYLESHEET (MODULAR IMPORTS)
+   ────────────────────────────────────────────────────────────────────────── */
+
+@import url('css/global.css');
+@import url('css/nav.css');
+@import url('css/index.css');
+@import url('css/destinations.css');
+@import url('css/packages.css');
+@import url('css/planner.css');
+@import url('css/faq.css');
+@import url('css/contact.css');
+@import url('css/gallery.css');

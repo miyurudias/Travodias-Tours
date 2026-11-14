@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TRAVODIAS Tours & Travels | Sri Lanka Inbound Travel Agency</title>
+  
+  <!-- SEO Metadata -->
+  <meta name="description" content="Embark on luxury private journeys through Sri Lanka. Explore Sigiriya Rock, tea hills, leopard safaris, and beaches with your dedicated driver.">
+  <meta name="keywords" content="Sri Lanka tours, Sri Lanka private driver, Sigiriya, Ella train, Yala safari, Galle Fort, Trincomalee, Jaffna, Ceylon tea">
+  <meta name="author" content="Travodias Tours">
+  
+  <!-- Font Awesome Vector Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/nav.css">
+  <link rel="stylesheet" href="css/index.css">
+  <script>
+    if (localStorage.getItem('theme') !== 'light') {
+      document.documentElement.classList.add('dark-theme');
+    }
+  </script>
+</head>
+<body>
+
+  <!-- ═══════════════════ NAVIGATION HEADER ═══════════════════ -->
+  <nav id="nav">
+    <a href="index.html" class="logo-container">
+      <img src="assets/logo.svg" alt="Travodias Logo" class="logo-img">
+      <div>
+        <h1 class="logo-text">TRAVOD<span>IAS</span></h1>
+        <span class="logo-sub">Tours &amp; Travels</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="destinations.html">Destinations</a></li>
+      <li><a href="packages.html">Tour Packages</a></li>
+      <li><a href="planner.html">Trip Planner</a></li>
+      <li><a href="faq.html">Guides &amp; FAQs</a></li>
+      <li><a href="gallery.html">Moments</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+    </ul>
+    <a href="contact.html" class="btn btn-gold nav-cta">Plan Your Trip</a>
+    <button class="hamburger" aria-label="Toggle Mobile Navigation Menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+  <!-- Floating Assistant & Theme Switcher Group -->
+  <div class="assistant-widget-group">
+    <div class="theme-switch-wrapper">
+      <button class="theme-toggle-btn" aria-label="Toggle Light/Dark Theme">
+        <span class="theme-toggle-thumb">
+          <i class="fa-solid fa-sun"></i>
+          <i class="fa-solid fa-moon"></i>
+        </span>
+      </button>
+    </div>
+    
+    <button class="assistant-chat-btn" aria-label="Ask Travo Chat Assistant">
+      <i class="fa-solid fa-comments"></i>
+      <span class="chat-btn-text">Ask Travo</span>
+    </button>
+  </div>
+
+  <!-- Travo Chat Window -->
+  <div class="travo-chat-window">
+    <div class="chat-header">
+      <div class="chat-header-info">
+        <div class="chat-avatar">🤖</div>
+        <div>
+          <h4>Travo AI</h4>
+          <span class="chat-status"><span class="status-dot"></span> Online</span>
+        </div>
+      </div>
+      <button class="chat-close-btn">&times;</button>
+    </div>
+    <div class="chat-messages">
+      <div class="chat-message bot">
+        Hi there! 👋 I'm <strong>Travo</strong>, your Sri Lanka travel assistant. How can I help you plan your dream Ceylon journey today?
+      </div>
+    </div>
+    <form class="chat-input-area" onsubmit="event.preventDefault();">
+      <input type="text" placeholder="Ask Travo something..." class="chat-input-field" required>
+      <button type="submit" class="chat-send-btn"><i class="fa-solid fa-paper-plane"></i></button>
+    </form>
+  </div>
+
+  <!-- ═══════════════════ HERO SECTION ═══════════════════ -->
+  <section id="hero">
+    <div class="hero-slideshow">
+      <div class="hero-slide active" style="background-image: url('assets/sigiriya_rock.png');"></div>
+      <div class="hero-slide" style="background-image: url('assets/ella_train.png');"></div>
+      <div class="hero-slide" style="background-image: url('assets/trinco_beach.png');"></div>
+      <div class="hero-slide" style="background-image: url('assets/galle_lighthouse.png');"></div>
+    </div>
+    <div class="hero-overlay"></div>
+    
+    <!-- Floating Travel Decors -->
+    <div class="hero-deco float-plane-1">
+      <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="fuselageGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="40%" stop-color="#f8fafc"/>
+            <stop offset="100%" stop-color="#cbd5e1"/>
+          </linearGradient>
+          <linearGradient id="wingLeftGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#cbd5e1"/>
+            <stop offset="100%" stop-color="#64748b"/>
+          </linearGradient>
+          <linearGradient id="wingRightGrad" x1="1" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="100%" stop-color="#94a3b8"/>
+          </linearGradient>
+          <linearGradient id="goldAccent" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#f59e0b"/>
+            <stop offset="100%" stop-color="#d97706"/>
+          </linearGradient>
+        </defs>
+        <!-- Left Wing -->
+        <path d="M60 48 L10 78 L12 85 L60 62 Z" fill="url(#wingLeftGrad)" />
+        <!-- Right Wing -->
+        <path d="M60 48 L110 78 L108 85 L60 62 Z" fill="url(#wingRightGrad)" />
+        <!-- Tailplanes -->
+        <path d="M60 102 L30 114 L31 118 L60 108 Z" fill="url(#wingLeftGrad)" />
+        <path d="M60 102 L90 114 L89 118 L60 108 Z" fill="url(#wingRightGrad)" />
+        <!-- Fuselage -->
+        <path d="M60 12 C57 12, 54 25, 54 40 L54 100 C54 105, 57 108, 60 108 C63 108, 66 105, 66 100 L66 40 C66 25, 63 12, 60 12 Z" fill="url(#fuselageGrad)" />
+        <!-- Cockpit Window -->
+        <path d="M57 26 C58 24, 62 24, 63 26 C64 28, 62 30, 60 30 C58 30, 56 28, 57 26 Z" fill="#0f172a" />
+        <!-- Elegant Gold Stripes -->
+        <path d="M54 50 L66 50 L66 53 L54 53 Z" fill="url(#goldAccent)" />
+        <path d="M54 70 L66 70 L66 72 L54 72 Z" fill="url(#goldAccent)" />
+        <!-- Engines -->
+        <path d="M35 70 C33 70, 32 74, 32 78 C32 82, 35 82, 35 78 Z" fill="#334155" />
+        <path d="M85 70 C87 70, 88 74, 88 78 C88 82, 85 82, 85 78 Z" fill="#334155" />
+        <!-- Tail Fin -->
+        <path d="M60 92 L60 110 L58 110 L58 92 Z" fill="#64748b" />
+        <path d="M60 92 L60 110 L62 110 L62 92 Z" fill="#94a3b8" />
+      </svg>
+    </div>
+    <div class="hero-deco float-plane-2">
+      <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="wingFace" x1="0.5" y1="0" x2="0.2" y2="1">
+            <stop offset="0%" stop-color="#a7f3d0"/>
+            <stop offset="50%" stop-color="#34d399"/>
+            <stop offset="100%" stop-color="#059669"/>
+          </linearGradient>
+          <linearGradient id="wingBack" x1="0.5" y1="0" x2="0.8" y2="1">
+            <stop offset="0%" stop-color="#047857"/>
+            <stop offset="100%" stop-color="#064e3b"/>
+          </linearGradient>
+          <linearGradient id="keelShadow" x1="0.5" y1="0.5" x2="0.4" y2="1">
+            <stop offset="0%" stop-color="#059669"/>
+            <stop offset="100%" stop-color="#022c22"/>
+          </linearGradient>
+        </defs>
+        <!-- Keel Underneath -->
+        <path d="M50 10 L45 75 L40 90 Z" fill="url(#keelShadow)" />
+        <!-- Far Wing -->
+        <path d="M50 10 L45 75 L75 65 Z" fill="url(#wingBack)" />
+        <!-- Large Wing -->
+        <path d="M50 10 L15 80 L45 75 Z" fill="url(#wingFace)" />
+        <!-- Center Crease Highlight -->
+        <line x1="50" y1="10" x2="45" y2="75" stroke="#ffffff" stroke-width="1.2" opacity="0.6" />
+      </svg>
+    </div>
+    <div class="hero-deco float-balloon">
+      <svg viewBox="0 0 100 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="balloonGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0284c7"/>
+            <stop offset="50%" stop-color="#0ea5e9"/>
+            <stop offset="100%" stop-color="#0284c7"/>
+          </linearGradient>
+          <linearGradient id="stripeGold" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f59e0b"/>
+            <stop offset="100%" stop-color="#d97706"/>
+          </linearGradient>
+          <linearGradient id="stripeRed" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ef4444"/>
+            <stop offset="100%" stop-color="#dc2626"/>
+          </linearGradient>
+          <linearGradient id="basketGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#b45309"/>
+            <stop offset="100%" stop-color="#78350f"/>
+          </linearGradient>
+        </defs>
+        <path d="M50 5 C25 5, 10 25, 10 50 C10 72, 25 88, 40 95 L40 100 L60 100 L60 95 C75 88, 90 72, 90 50 C90 25, 75 5, 50 5 Z" fill="url(#balloonGrad)" />
+        <path d="M50 5 C42 5, 38 25, 38 50 C38 72, 42 88, 45 96 L55 96 C58 88, 62 72, 62 50 C62 25, 58 5, 50 5 Z" fill="url(#stripeGold)" />
+        <path d="M50 5 C47 5, 45 25, 45 50 C45 72, 47 88, 48 96 L52 96 C53 88, 55 72, 55 50 C55 25, 53 5, 50 5 Z" fill="url(#stripeRed)" />
+        <path d="M12 40 C30 46, 70 46, 88 40" stroke="#ffffff" stroke-width="1.5" opacity="0.6" />
+        <path d="M18 65 C35 71, 65 71, 82 65" stroke="#ffffff" stroke-width="1.5" opacity="0.6" />
+        <rect x="42" y="98" width="16" height="4" fill="#475569" rx="1" />
+        <path d="M46 98 L50 88 L54 98 Z" fill="#f59e0b" opacity="0.8" />
+        <line x1="43" y1="102" x2="45" y2="110" stroke="#475569" stroke-width="1" />
+        <line x1="48" y1="102" x2="49" y2="110" stroke="#475569" stroke-width="1" />
+        <line x1="52" y1="102" x2="51" y2="110" stroke="#475569" stroke-width="1" />
+        <line x1="57" y1="102" x2="55" y2="110" stroke="#475569" stroke-width="1" />
+        <rect x="43" y="110" width="14" height="8" rx="2" fill="url(#basketGrad)" />
+        <rect x="41" y="109" width="18" height="2" rx="0.5" fill="#78350f" />
+      </svg>
+    </div>
+
+    <div class="hero-content">
+      <span class="hero-pill"><i class="fa-solid fa-star"></i> Sri Lanka's Premier Private Inbound Specialist</span>
+      <h2 class="hero-title">
+        <span class="logo-flight-wrap">
+          <span class="char">T</span><span class="char">R</span><span class="char">A</span><span class="char">V</span><span class="char">O</span><span class="char">D</span><span class="stroke-text"><span class="char">I</span><span class="char">A</span><span class="char">S</span></span>
+          <span class="logo-flight-plane">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L14 19v-5.5l8 2.5z"/></svg>
+          </span>
+        </span>
+        <br>
+        <span style="font-family: var(--font-serif); font-style: italic; color: var(--gold); font-weight: 500; font-size: 0.5em; letter-spacing: 0; -webkit-text-stroke: 0;">Tours</span>
+      </h2>
+      <p class="hero-tagline">The Pearl of the Indian Ocean Awaits</p>
+      <p class="hero-description">Immerse yourself in Sri Lanka’s ancient kingdoms, rolling mountain tea estates, wildlife preserves, and golden beaches. Explore privately at your own pace with a dedicated chauffeur guide.</p>
+      <div class="hero-buttons">
+        <a href="planner.html" class="btn btn-gold"><i class="fa-solid fa-map-location-dot"></i> Build Your Itinerary</a>
+        <a href="packages.html" class="btn btn-ghost">Explore Packages</a>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <div class="scroll-indicator"></div>
+      <span>Scroll Down</span>
+    </div>
+  </section>
+
+  <!-- Quick-Search Wizard -->
+  <div class="search-wizard-wrap">
+    <form class="search-wizard-form" onsubmit="event.preventDefault(); handleQuickSearch();">
+      <div class="search-field custom-select-wrapper">
+        <i class="fa-solid fa-location-dot field-icon"></i>
+        <div class="field-inputs">
+          <label>Where to?</label>
+          <div class="custom-select-trigger">
+            <span class="selected-text">All of Sri Lanka</span>
+            <i class="fa-solid fa-chevron-down select-chevron"></i>
+          </div>
+          <select id="search-dest" style="display: none;">
+            <option value="all">All of Sri Lanka</option>
+            <option value="sigiriya">Sigiriya Rock</option>
+            <option value="kandy">Kandy City</option>
+            <option value="ella">Ella Highlands</option>
+            <option value="galle">Galle Fort</option>
+            <option value="yala">Yala Safari</option>
+            <option value="trinco">Trincomalee</option>
+            <option value="jaffna">Jaffna Peninsula</option>
+          </select>
+          <div class="custom-options-panel">
+            <div class="custom-option active" data-value="all">All of Sri Lanka</div>
+            <div class="custom-option" data-value="sigiriya">Sigiriya Rock</div>
+            <div class="custom-option" data-value="kandy">Kandy City</div>
+            <div class="custom-option" data-value="ella">Ella Highlands</div>
+            <div class="custom-option" data-value="galle">Galle Fort</div>
+            <div class="custom-option" data-value="yala">Yala Safari</div>
+            <div class="custom-option" data-value="trinco">Trincomalee</div>
+            <div class="custom-option" data-value="jaffna">Jaffna Peninsula</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="search-divider-vertical"></div>
+      
+      <div class="search-field custom-select-wrapper">
+        <i class="fa-solid fa-calendar-days field-icon"></i>
+        <div class="field-inputs">
+          <label>How long?</label>
+          <div class="custom-select-trigger">
+            <span class="selected-text">Any duration</span>
+            <i class="fa-solid fa-chevron-down select-chevron"></i>
+          </div>
+          <select id="search-duration" style="display: none;">
+            <option value="all">Any duration</option>
+            <option value="5">5 Days (Express)</option>
+            <option value="7">7 Days (Standard)</option>
+            <option value="10">10 Days (Signature)</option>
+          </select>
+          <div class="custom-options-panel">
+            <div class="custom-option active" data-value="all">Any duration</div>
+            <div class="custom-option" data-value="5">5 Days (Express)</div>
+            <div class="custom-option" data-value="7">7 Days (Standard)</div>
+            <div class="custom-option" data-value="10">10 Days (Signature)</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="search-divider-vertical"></div>
+ 
+      <div class="search-field custom-select-wrapper">
+        <i class="fa-solid fa-compass field-icon"></i>
+        <div class="field-inputs">
+          <label>Travel style</label>
+          <div class="custom-select-trigger">
+            <span class="selected-text">All themes</span>
+            <i class="fa-solid fa-chevron-down select-chevron"></i>
+          </div>
+          <select id="search-style" style="display: none;">
+            <option value="all">All themes</option>
+            <option value="adventure">Active Adventure</option>
+            <option value="heritage">Culture &amp; History</option>
+            <option value="wildlife">Nature &amp; Wildlife</option>
+          </select>
+          <div class="custom-options-panel">
+            <div class="custom-option active" data-value="all">All themes</div>
+            <div class="custom-option" data-value="adventure">Active Adventure</div>
+            <div class="custom-option" data-value="heritage">Culture &amp; History</div>
+            <div class="custom-option" data-value="wildlife">Nature &amp; Wildlife</div>
+          </div>
+        </div>
+      </div>
+ 
+      <button type="submit" class="btn btn-gold search-submit-btn">
+        <i class="fa-solid fa-magnifying-glass"></i> <span>Find Tours</span>
+      </button>
+    </form>
+  </div>
+
+  <!-- ═══════════════════ HIGHLIGHTS TICKER ═══════════════════ -->
+  <div class="ticker-container">
+    <div class="ticker-wrap">
+      <div class="ticker-track">
+        <span class="ticker-item"><span class="ticker-dot"></span>Sigiriya Rock Fortress</span>
+        <span class="ticker-item"><span class="ticker-dot"></span>Temple of the Tooth — Kandy</span>
+        <span class="ticker-item"><span class="ticker-dot"></span>Ella Nine Arch Bridge</span>
+        <span class="ticker-item"><span class="ticker-dot"></span>Galle Dutch Fort Lighthouse</span>
+        <span class="ticker-item"><span class="ticker-dot"></span>Yala National Park Safari</span>
+        <span class="ticker-item"><span class="ticker-dot"></span>Mirissa Whale Watching</span>
+        <span class="ticker-item"><span class="ticker-dot"></span>Adam's Peak Pilgrimage</span>
+        <span class="ticker-item"><span class="ticker-dot"></span>Trincomalee Beaches</span>
+        <span class="ticker-item"><span class="ticker-dot"></span>Ayurveda Wellness Retreats</span>
+        <span class="ticker-item"><span class="ticker-dot"></span>Scenic Tea Country Train</span>
+        <!-- Duplicated for seamless marquee looping -->
+        <span class="ticker-item"><span class="ticker-dot"></span>Sigiriya Rock Fortress</span>
+        <span class="ticker-item"><span class="ticker-dot"></span>Temple of the Tooth — Kandy</span>
+        <span class="ticker-item"><span class="ticker-dot"></span>Ella Nine Arch Bridge</span>
+        <span class="ticker-item"><span class="ticker-dot"></span>Galle Dutch Fort Lighthouse</span>
+        <span class="ticker-item"><span class="ticker-dot"></span>Yala National Park Safari</span>
+        <span class="ticker-item"><span class="ticker-dot"></span>Mirissa Whale Watching</span>
+        <span class="ticker-item"><span class="ticker-dot"></span>Adam's Peak Pilgrimage</span>
+        <span class="ticker-item"><span class="ticker-dot"></span>Trincomalee Beaches</span>
+        <span class="ticker-item"><span class="ticker-dot"></span>Ayurveda Wellness Retreats</span>
+        <span class="ticker-item"><span class="ticker-dot"></span>Scenic Tea Country Train</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════ TRUST & BADGES BAR ═══════════════════ -->
+  <div class="trust-badge-bar">
+    <div class="container trust-container">
+      <div class="trust-item">
+        <i class="fa-solid fa-shield-halved trust-icon"></i>
+        <div>
+          <h4 class="trust-title">SLTDA Licensed Agency</h4>
+          <p class="trust-desc">Officially Approved Operator (No. TOCO/00124)</p>
+        </div>
+      </div>
+      <div class="trust-divider-v"></div>
+      <div class="trust-item">
+        <i class="fa-brands fa-tripadvisor trust-icon"></i>
+        <div>
+          <h4 class="trust-title">5.0 TripAdvisor Rating</h4>
+          <p class="trust-desc">Top 1% Traveler Choice Inbound Specialist</p>
+        </div>
+      </div>
+      <div class="trust-divider-v"></div>
+      <div class="trust-item">
+        <i class="fa-solid fa-car-side trust-icon"></i>
+        <div>
+          <h4 class="trust-title">Private AC Transport</h4>
+          <p class="trust-desc">Dedicated English Chauffeur-Guide Included</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════ 3D RELIEF MAP OF SRI LANKA ═══════════════════ -->
+  <section id="map3d">
+    <div class="container">
+      <div class="sec-hdr animated">
+        <span class="lbl-tag">Island Geography</span>
+        <h3 class="sec-title">Sri Lanka <em>At A Glance</em></h3>
+        <div class="gold-divider"></div>
+        <p class="sec-desc">A teardrop island packed with diverse micro-climates and ruins. Scroll through the panels on the right to see the cities pop on the interactive 3D WebGL map.</p>
+      </div>
+
+      <div class="map-layout">
+        <!-- 3D Canvas wrapper -->
+        <div class="map-viewport-wrapper">
+          <canvas id="map-canvas"></canvas>
+          <div class="map-ui-overlay">
+            <div class="map-ui-top">
+              <span class="map-ui-title"><i class="fa-solid fa-cube"></i> Interactive Relief Map</span>
+              <span class="map-ui-compass">N</span>
+            </div>
+            <div class="map-ui-side-controls">
+              <button type="button" class="map-ctrl-btn ctrl-style" aria-label="Switch Map Theme" title="Switch Map Theme">
+                <i class="fa-solid fa-palette"></i>
+              </button>
+              <button type="button" class="map-ctrl-btn ctrl-zoom-in" aria-label="Zoom In" title="Zoom In">
+                <i class="fa-solid fa-plus"></i>
+              </button>
+              <button type="button" class="map-ctrl-btn ctrl-zoom-out" aria-label="Zoom Out" title="Zoom Out">
+                <i class="fa-solid fa-minus"></i>
+              </button>
+              <button type="button" class="map-ctrl-btn ctrl-reset" aria-label="Reset View" title="Reset View">
+                <i class="fa-solid fa-rotate-right"></i>
+              </button>
+            </div>
+            <div class="map-ui-bottom">
+              6.9271° N · 79.8612° E
+            </div>
+          </div> <!-- Close map-ui-overlay -->
+
+          <!-- Projector overlay HTML pin label -->
+          <div id="map-tooltip" class="map-floating-tooltip">
+            <div class="tooltip-name">COLOMBO</div>
+            <div class="tooltip-region">Western Province · Colombo District</div>
+            <div class="tooltip-latlon">6.9271° N · 79.8612° E</div>
+          </div>
+        </div> <!-- Close map-viewport-wrapper -->
+
+        <!-- Scroll-aligned panels -->
+        <div class="map-scroll-cities">
+          
+          <div class="city-panel" data-city="colombo">
+            <span class="city-index">01 / West Coast</span>
+            <h4 class="city-title">Colombo</h4>
+            <p class="city-subtitle">Gateway to the Island</p>
+            <p class="city-description">Sri Lanka's oceanfront commercial hub. Colonial-era buildings stand tall alongside sleek skyscrapers, tea salons, and the seaside Galle Face Green market.</p>
+            <div class="city-tags-wrap">
+              <span class="city-tag"><i class="fa-solid fa-city"></i> Capital</span>
+              <span class="city-tag"><i class="fa-solid fa-store"></i> Shopping</span>
+              <span class="city-tag"><i class="fa-solid fa-martini-glass-citrus"></i> Nightlife</span>
+            </div>
+          </div>
+
+          <div class="city-panel" data-city="kandy">
+            <span class="city-index">02 / Central Province</span>
+            <h4 class="city-title">Kandy</h4>
+            <p class="city-subtitle">Sacred Hill Capital</p>
+            <p class="city-description">Last royal kingdom capital. Nestled around Kandy Lake, it houses the legendary gold-roofed Temple of the Sacred Tooth Relic, ringed by tropical hills.</p>
+            <div class="city-tags-wrap">
+              <span class="city-tag"><i class="fa-solid fa-gopuram"></i> Temples</span>
+              <span class="city-tag"><i class="fa-solid fa-water"></i> Lakeside</span>
+              <span class="city-tag"><i class="fa-solid fa-masks-theater"></i> Culture</span>
+            </div>
+          </div>
+
+          <div class="city-panel" data-city="sigiriya">
+            <span class="city-index">03 / Cultural Triangle</span>
+            <h4 class="city-title">Sigiriya</h4>
+            <p class="city-subtitle">The Lion Rock Fortress</p>
+            <p class="city-description">A UNESCO-listed ancient palace citadel perched atop a sheer 200m volcanic plug, complete with mirror walls, landscaped terraced pools, and historic maiden paintings.</p>
+            <div class="city-tags-wrap">
+              <span class="city-tag"><i class="fa-solid fa-monument"></i> UNESCO</span>
+              <span class="city-tag"><i class="fa-solid fa-mountain-sun"></i> Citadel</span>
+              <span class="city-tag"><i class="fa-solid fa-person-hiking"></i> Hiking</span>
+            </div>
+          </div>
+
+          <div class="city-panel" data-city="ella">
+            <span class="city-index">04 / Mountain Highlands</span>
+            <h4 class="city-title">Ella</h4>
+            <p class="city-subtitle">Tea Country Escape</p>
+            <p class="city-description">Cool mist-laden mountain peak escape. Ella is famous for rolling tea estates, the colonial Nine Arch Bridge, Ella Rock treks, and hiking vistas.</p>
+            <div class="city-tags-wrap">
+              <span class="city-tag"><i class="fa-solid fa-person-hiking"></i> Trekking</span>
+              <span class="city-tag"><i class="fa-solid fa-train"></i> Train Ride</span>
+              <span class="city-tag"><i class="fa-solid fa-leaf"></i> Tea Estates</span>
+            </div>
+          </div>
+
+          <div class="city-panel" data-city="yala">
+            <span class="city-index">05 / Deep South Coast</span>
+            <h4 class="city-title">Yala</h4>
+            <p class="city-subtitle">Wild Heart of Sri Lanka</p>
+            <p class="city-description">Scrub forests meet ocean dunes. Holds the highest leopard population density globally, alongside herds of wild elephants, sloth bears, and crocodiles.</p>
+            <div class="city-tags-wrap">
+              <span class="city-tag"><i class="fa-solid fa-paw"></i> leopards</span>
+              <span class="city-tag"><i class="fa-solid fa-truck-monster"></i> Safari Jeep</span>
+              <span class="city-tag"><i class="fa-solid fa-feather-pointed"></i> Birdlife</span>
+            </div>
+          </div>
+
+          <div class="city-panel" data-city="galle">
+            <span class="city-index">06 / Southern Coast</span>
+            <h4 class="city-title">Galle</h4>
+            <p class="city-subtitle">Colonial Coastal Bastion</p>
+            <p class="city-description">A fully intact 17th-century Dutch colonial fort city. Cobbled streets, boutique hotels, cafes, and lighthouse sunset ramparts overlooking coral reefs.</p>
+            <div class="city-tags-wrap">
+              <span class="city-tag"><i class="fa-solid fa-anchor"></i> UNESCO Fort</span>
+              <span class="city-tag"><i class="fa-solid fa-umbrella-beach"></i> Beaches</span>
+              <span class="city-tag"><i class="fa-solid fa-shop"></i> Boutiques</span>
+            </div>
+          </div>
+
+          <div class="city-panel" data-city="trinco">
+            <span class="city-index">07 / East Coast</span>
+            <h4 class="city-title">Trincomalee</h4>
+            <p class="city-subtitle">Turquoise Coral Bays</p>
+            <p class="city-description">Crystal clear bays of the east coast. Famous for clifftop Hindu shrines, snorkeling off Pigeon Island, and deep-sea blue whale watching expeditions.</p>
+            <div class="city-tags-wrap">
+              <span class="city-tag"><i class="fa-solid fa-fish"></i> Snorkeling</span>
+              <span class="city-tag"><i class="fa-solid fa-ship"></i> Whale Watch</span>
+              <span class="city-tag"><i class="fa-solid fa-dharmachakra"></i> Temples</span>
+            </div>
+          </div>
+
+          <div class="city-panel" data-city="jaffna">
+            <span class="city-index">08 / Northern Border</span>
+            <h4 class="city-title">Jaffna</h4>
+            <p class="city-subtitle">Cultural Tamil North</p>
+            <p class="city-description">A distinct, vibrant peninsula featuring towering red-and-gold Hindu temples, palmyra-lined flats, lagoons, and unique Jaffna spices.</p>
+            <div class="city-tags-wrap">
+              <span class="city-tag"><i class="fa-solid fa-gopuram"></i> Heritage</span>
+              <span class="city-tag"><i class="fa-solid fa-shrimp"></i> Seafood</span>
+              <span class="city-tag"><i class="fa-solid fa-plane"></i> Remote Isles</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ FEATURED TOUR PACKAGES ═══════════════════ -->
+  <section id="packages-preview" style="background-color: var(--bg-darker); border-top: 1px solid var(--border-light);">
+    <div class="container">
+      <div class="sec-hdr animated">
+        <span class="lbl-tag">Curated Itineraries</span>
+        <h3 class="sec-title">Featured <em>Private Packages</em></h3>
+        <div class="gold-divider"></div>
+        <p class="sec-desc">Handcrafted private loops. Managed by a dedicated driver-guide in luxury vehicles. Explore the previews and view full day-by-day itineraries.</p>
+      </div>
+
+      <div class="featured-pkgs-grid">
+        
+        <!-- Package 1 -->
+        <div class="featured-pkg-card">
+          <div class="featured-pkg-img-wrap">
+            <img class="featured-pkg-img" src="assets/sigiriya_rock.png" alt="Cultural Triangle Tour Preview" loading="lazy">
+          </div>
+          <div class="featured-pkg-body">
+            <span class="featured-pkg-tag"><i class="fa-solid fa-landmark"></i> 5 Days · Heritage &amp; History</span>
+            <h4 class="featured-pkg-title">Cultural Triangle</h4>
+            <p class="featured-pkg-desc">Journey through the root antiquities of Sri Lanka. Explore rock caves, giant brick monasteries, and medieval palace ruins.</p>
+            <div class="featured-pkg-footer">
+              <div class="featured-pkg-price">
+                <sub>Private Tour From</sub>
+                <p>$699 <sub>/person</sub></p>
+              </div>
+              <a href="packages.html?pkg=culture" class="btn btn-ghost" style="padding: 10px 20px; font-size: 11px;">View Itinerary</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Package 2 -->
+        <div class="featured-pkg-card" style="border-color: var(--gold); box-shadow: 0 0 25px rgba(200, 160, 32, 0.1);">
+          <div class="featured-pkg-img-wrap">
+            <img class="featured-pkg-img" src="assets/ella_train.png" alt="Pearl of the Ocean Preview" loading="lazy">
+          </div>
+          <div class="featured-pkg-body">
+            <span class="featured-pkg-tag" style="color: var(--gold);"><i class="fa-solid fa-star"></i> 10 Days · Classic Grand loop</span>
+            <h4 class="featured-pkg-title">Pearl of the Ocean</h4>
+            <p class="featured-pkg-desc">Our ultimate Sri Lanka loop. Highlights historical structures, the tea country train ride, wildlife safaris, and beach strolls.</p>
+            <div class="featured-pkg-footer">
+              <div class="featured-pkg-price">
+                <sub>Private Tour From</sub>
+                <p style="color: var(--gold);">$1,499 <sub>/person</sub></p>
+              </div>
+              <a href="packages.html?pkg=pearl" class="btn btn-gold" style="padding: 10px 20px; font-size: 11px;">View Itinerary</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Package 3 -->
+        <div class="featured-pkg-card">
+          <div class="featured-pkg-img-wrap">
+            <img class="featured-pkg-img" src="assets/trinco_beach.png" alt="Ocean Adventure Preview" loading="lazy">
+          </div>
+          <div class="featured-pkg-body">
+            <span class="featured-pkg-tag"><i class="fa-solid fa-water"></i> 7 Days · Adventure &amp; Beaches</span>
+            <h4 class="featured-pkg-title">Ocean Adventure</h4>
+            <p class="featured-pkg-desc">Surf the coastlines, snorkel offshore coral reserves, trek mountain ridges, and hike cascades in Ella.</p>
+            <div class="featured-pkg-footer">
+              <div class="featured-pkg-price">
+                <sub>Private Tour From</sub>
+                <p>$899 <sub>/person</sub></p>
+              </div>
+              <a href="packages.html?pkg=adventure" class="btn btn-ghost" style="padding: 10px 20px; font-size: 11px;">View Itinerary</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      
+      <div style="text-align: center; margin-top: 50px;">
+        <a href="packages.html" class="btn btn-ghost">Compare All Packages <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ CORE EXPERIENCES GRID ═══════════════════ -->
+  <section id="experiences" style="background-color: var(--bg-dark);">
+    <div class="container">
+      <div class="sec-hdr animated">
+        <span class="lbl-tag">Only in Sri Lanka</span>
+        <h3 class="sec-title">Authentic <em>Experiences</em></h3>
+        <div class="gold-divider"></div>
+        <p class="sec-desc">Bespoke activities we customize into every itinerary to connect you to local flavors and guides.</p>
+      </div>
+
+      <div class="exp-grid">
+        <div class="exp-card"><span class="exp-icon"><i class="fa-solid fa-fish-fins"></i></span><h4 class="exp-title">Whale Watching</h4><p class="exp-desc">Spot blue whales and dolphin pods off the Mirissa shelves in the warm Indian Ocean.</p></div>
+        <div class="exp-card"><span class="exp-icon"><i class="fa-solid fa-paw"></i></span><h4 class="exp-title">Wildlife Safari</h4><p class="exp-desc">Track wild leopards, sloth bears, and elephant herds in Yala and Minneriya.</p></div>
+        <div class="exp-card"><span class="exp-icon"><i class="fa-solid fa-train"></i></span><h4 class="exp-title">Scenic Train Rides</h4><p class="exp-desc">Ride the vintage Kandy to Ella train winding past cascading mountain streams and tea estates.</p></div>
+        <div class="exp-card"><span class="exp-icon"><i class="fa-solid fa-gopuram"></i></span><h4 class="exp-title">Ancient Shrines</h4><p class="exp-desc">Walk through sacred Buddhist forest shrines and towering Hindu temples.</p></div>
+        <div class="exp-card"><span class="exp-icon"><i class="fa-solid fa-utensils"></i></span><h4 class="exp-title">Curry &amp; Sambol</h4><p class="exp-desc">Join local families in Kandy to grind Ceylon spices, scrape coconuts, and bake hoppers.</p></div>
+        <div class="exp-card"><span class="exp-icon"><i class="fa-solid fa-leaf"></i></span><h4 class="exp-title">Ayurveda Wellness</h4><p class="exp-desc">Detoxify body and mind with herbal vapor baths, oils, and Ayurvedic therapists.</p></div>
+        <div class="exp-card"><span class="exp-icon"><i class="fa-solid fa-water"></i></span><h4 class="exp-title">Surf &amp; Snorkel</h4><p class="exp-desc">Surf Weligama bay and dive coral reefs surrounding remote Pigeon Island.</p></div>
+        <div class="exp-card"><span class="exp-icon"><i class="fa-solid fa-mountain"></i></span><h4 class="exp-title">Massif Trekking</h4><p class="exp-desc">Ascend Adam's Peak at sunrise or trek the paths of the Knuckles Range.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ CLIENT TESTIMONIALS ═══════════════════ -->
+  <section id="testimonials" style="background-color: var(--bg-darker); border-top: 1px solid var(--border-light);">
+    <div class="container">
+      <div class="sec-hdr animated">
+        <span class="lbl-tag">Verified Guest Reviews</span>
+        <h3 class="sec-title">What Our <em>Travelers Say</em></h3>
+        <div class="gold-divider"></div>
+      </div>
+
+      <div class="testimonials-track-wrapper">
+        <div class="testimonials-track" id="testimonials-track">
+          
+          <div class="testimonial-card">
+            <div class="stars-rating">★★★★★</div>
+            <p class="testimonial-text">"Lost my hat to a Sigiriya monkey, ate curry that made me see the future, and had the absolute time of my life. 10/10 would do it again."</p>
+            <div class="client-profile">
+              <div class="client-avatar-flag">🇩🇪</div>
+              <div>
+                <h4 class="client-info-name">Hans &amp; Elke Mueller</h4>
+                <span class="client-info-location">Frankfurt, Germany</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="stars-rating">★★★★★</div>
+            <p class="testimonial-text">"We have traveled to over 60 countries, and Sri Lanka with Travodias ranks in our top three. The wildlife safaris, food, and driver Priya were world-class."</p>
+            <div class="client-profile">
+              <div class="client-avatar-flag">🇦🇺</div>
+              <div>
+                <h4 class="client-info-name">James &amp; Sarah Thompson</h4>
+                <span class="client-info-location">Sydney, Australia</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="stars-rating">★★★★★</div>
+            <p class="testimonial-text">"The train ride from Kandy to Ella was visual magic. The hotels selected by the agency were stunning. Highly professional service throughout."</p>
+            <div class="client-profile">
+              <div class="client-avatar-flag">🇫🇷</div>
+              <div>
+                <h4 class="client-info-name">Sophie Beaumont</h4>
+                <span class="client-info-location">Paris, France</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="stars-rating">★★★★★</div>
+            <p class="testimonial-text">"Travodias planned our honeymoon down to the absolute finest details. The private AC car and knowledgeable chauffeur made traveling stress-free."</p>
+            <div class="client-profile">
+              <div class="client-avatar-flag">🇬🇧</div>
+              <div>
+                <h4 class="client-info-name">David &amp; Natasha Patel</h4>
+                <span class="client-info-location">London, United Kingdom</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="slider-pagination">
+        <div class="pagination-dot active" data-idx="0"></div>
+        <div class="pagination-dot" data-idx="1"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ FOOTER ═══════════════════ -->
+  <footer>
+    <div class="container">
+      <div class="footer-layout">
+        
+        <div class="footer-brand">
+          <div class="logo-container" style="margin-bottom: 16px;">
+            <img src="assets/logo.svg" alt="Travodias Logo" class="logo-img" style="width: 38px; height: 38px;">
+            <h1 class="logo-text" style="font-size: 22px;">TRAVOD<span>IAS</span></h1>
+          </div>
+          <p>Sri Lanka's premier inbound tourism specialist. For over 18 years we have crafted extraordinary private journeys that reveal the authentic soul of the Pearl of the Indian Ocean.</p>
+          <div class="socials-row">
+            <a href="#" class="social-link facebook" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="social-link instagram" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="social-link tripadvisor" title="TripAdvisor">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" style="display: block;">
+                <path d="M12.006 4.295c-2.67 0-5.338.784-7.645 2.353H0l1.963 2.135a5.997 5.997 0 0 0 4.04 10.43 5.976 5.976 0 0 0 4.075-1.6L12 19.705l1.922-2.09a5.972 5.972 0 0 0 4.072 1.598 6 6 0 0 0 6-5.998 5.982 5.982 0 0 0-1.957-4.432L24 6.648h-4.35a13.573 13.573 0 0 0-7.644-2.353zM12 6.255c1.531 0 3.063.303 4.504.903C13.943 8.138 12 10.43 12 13.1c0-2.671-1.942-4.962-4.504-5.942A11.72 11.72 0 0 1 12 6.256zM6.002 9.157a4.059 4.059 0 1 1 0 8.118 4.059 4.059 0 0 1 0-8.118zm11.992.002a4.057 4.057 0 1 1 .003 8.115 4.057 4.057 0 0 1-.003-8.115zm-11.992 1.93a2.128 2.128 0 0 0 0 4.256 2.128 2.128 0 0 0 0-4.256zm11.992 0a2.128 2.128 0 0 0 0 4.256 2.128 2.128 0 0 0 0-4.256z"/>
+              </svg>
+            </a>
+            <a href="#" class="social-link youtube" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-column">
+          <h5 class="footer-col-title">Destinations</h5>
+          <ul class="footer-links-list">
+            <li><a href="destinations.html#sigiriya">Sigiriya Rock</a></li>
+            <li><a href="destinations.html#kandy">Kandy City</a></li>
+            <li><a href="destinations.html#ella">Ella Highlands</a></li>
+            <li><a href="destinations.html#galle">Galle Dutch Fort</a></li>
+            <li><a href="destinations.html#yala">Yala Safari</a></li>
+            <li><a href="destinations.html#trinco">Trincomalee Beach</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h5 class="footer-col-title">Our Packages</h5>
+          <ul class="footer-links-list">
+            <li><a href="packages.html#culture">Cultural Triangle</a></li>
+            <li><a href="packages.html#pearl">Pearl of the Ocean</a></li>
+            <li><a href="packages.html#adventure">Ocean Adventure</a></li>
+            <li><a href="planner.html">Custom Planner</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h5 class="footer-col-title">Resources</h5>
+          <ul class="footer-links-list">
+            <li><a href="faq.html">Travel FAQs</a></li>
+            <li><a href="faq.html#checklist">Packing Checklist</a></li>
+            <li><a href="faq.html#waggle">Head Waggle Guide</a></li>
+            <li><a href="gallery.html">Moments Gallery</a></li>
+            <li><a href="contact.html">Request Booking</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column contact-col">
+          <h5 class="footer-col-title">Get In Touch</h5>
+          <div class="footer-contact-info">
+            <div class="footer-contact-item">
+              <i class="fa-solid fa-map-location-dot"></i>
+              <span>No. 45, Galle Road, Colombo 03, Sri Lanka</span>
+            </div>
+            <div class="footer-contact-item">
+              <i class="fa-solid fa-phone"></i>
+              <a href="tel:+94716524804">+94 71 652 4804</a>
+            </div>
+            <div class="footer-contact-item">
+              <i class="fa-solid fa-envelope"></i>
+              <a href="mailto:info@travodiastours.com">info@travodiastours.com</a>
+            </div>
+            <a href="https://wa.me/94716524804" target="_blank" rel="noopener noreferrer" class="footer-whatsapp-btn">
+              <i class="fa-brands fa-whatsapp"></i> WhatsApp Chat
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2026 TRAVODIAS Tours. All Rights Reserved. | SLTDA Reg. No. TOCO/00124 | Designed &amp; Developed by <a href="https://csbd.lk" target="_blank" rel="noopener" class="dev-link">CSBD Developments</a></p>
+        <div class="footer-legal-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Use</a>
+          <a href="#">Cookie Settings</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════ SCRIPTS ═══════════════════ -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.134.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="js/global.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/hero.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/testimonials.js"></script>
+</body>
+</html>

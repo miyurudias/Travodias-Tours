@@ -1,0 +1,13 @@
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+  <!-- Outer Compass Ring -->
+  <circle cx="50" cy="50" r="45" stroke="#c8a020" stroke-width="2" fill="none" stroke-dasharray="6,4" />
+  <!-- Inner Support Ring -->
+  <circle cx="50" cy="50" r="32" fill="none" stroke="#c8a020" stroke-width="1.5" opacity="0.5" />
+  <!-- Map Pointer Node (Gold / Emerald blend look) -->
+  <path d="M50,22 C58,35 62,45 50,78 C38,45 42,35 50,22 Z" fill="#c8a020" />
+  <!-- Central Pointer Divider Line -->
+  <path d="M50,22 C48,45 49,60 50,78" stroke="#0d1625" stroke-width="1.5" fill="none" />
+  <!-- Coastal Waves Bottom Lines -->
+  <path d="M25,68 Q37.5,62 50,68 T75,68" stroke="#0e8a50" stroke-width="3" fill="none" />
+  <path d="M20,76 Q35,70 50,76 T80,76" stroke="#0c82ab" stroke-width="2" fill="none" />
+</svg>
