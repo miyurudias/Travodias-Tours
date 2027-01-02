@@ -29,8 +29,8 @@
     <div class="container">
       <div class="inner-title-wrap">
         <span class="lbl-tag"><i class="fa-solid fa-map"></i> Explore Ceylon</span>
-        <h2 class="sec-title">Our <em>Destinations</em></h2>
-        <p class="inner-desc">Embark on a journey through the wonders of Sri Lanka. From ancient citadel ruins and sacred mist-covered temples to tropical sandy beaches and wildlife-rich plains, discover your next adventure.</p>
+        <h1 class="sec-title">Where will you <em>stop?</em></h1>
+        <p class="inner-desc">Start among the tea hills in Ella or head straight for the coast. Add places in the order you’d like to visit them, then choose your travel dates with our team.</p>
       </div>
       <div class="hero-collage">
         <div class="collage-item">
@@ -57,7 +57,12 @@
   <section style="background-color: var(--bg-dark); padding-top: 80px;">
     <div class="container">
 
-      <!-- Category Tabs (NEW) -->
+      <aside class="route-strip" aria-label="Your Sri Lanka route">
+        <div><small>MY SRI LANKA ROUTE</small>
+          <p id="saved-stops" aria-live="polite">Add a stop below to start your route.</p>
+        </div>
+        <a href="index.php#build">Review route →</a>
+      </aside>
       <div class="destination-tabs">
         <button class="dest-tab-btn active" data-filter="all"><i class="fa-solid fa-globe"></i> All Attractions</button>
         <button class="dest-tab-btn" data-filter="heritage"><i class="fa-solid fa-gopuram"></i> Heritage</button>

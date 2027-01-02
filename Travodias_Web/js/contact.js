@@ -25,8 +25,18 @@ function initBookingPreFill() {
   const tierParam = params.get('tier');
   const amountParam = params.get('amount');
 
-  if (interestParam && pkgSelect) {
-    pkgSelect.value = interestParam;
+  if (pkgSelect) {
+    pkgSelect.value = 'Custom Private Tour';
+    if (interestParam && interestParam.length <= 100) {
+      if (![...pkgSelect.options].some(option => option.value === interestParam)) {
+        pkgSelect.add(new Option(interestParam, interestParam));
+        const item = document.createElement('div');
+        item.className = 'custom-option';
+        item.dataset.value = item.textContent = interestParam;
+        pkgSelect.closest('.custom-select-wrapper').querySelector('.custom-select-dropdown').prepend(item);
+      }
+      pkgSelect.value = interestParam;
+    }
   }
   if (requestParam && requestArea) {
     requestArea.value = requestParam;
@@ -45,9 +55,18 @@ function initBookingPreFill() {
       // Came from a tour package card
       currentItineraryDetails.title = interestParam;
       currentItineraryDetails.price = amountParam || 'Bespoke Quote';
-      currentItineraryDetails.travelers = travelersParam || '1 Person';
-      currentItineraryDetails.tier = tierParam || '4★ Boutique';
-      currentItineraryDetails.duration = interestParam.includes('10 Days') ? '10 Days' : (interestParam.includes('5 Days') ? '5 Days' : '7 Days');
+      currentItineraryDetails.travelers = travelSelect.value;
+      currentItineraryDetails.tier = tierParam || 'Flexible';
+      const days = params.get('duration') || interestParam.match(/(\d+) Days/i)?.[1];
+      currentItineraryDetails.duration = days ? days + ' Days' : 'Flexible';
+      currentItineraryDetails.route = params.get('route');
+      const extras = ['meals','season','addons'].filter(key => params.get(key))
+        .map(key => key[0].toUpperCase() + key.slice(1) + ' · ' + params.get(key));
+      currentItineraryDetails.preferences = extras;
+      if (amountParam) requestArea.value = [
+        requestParam, 'Accommodation · ' + currentItineraryDetails.tier, ...extras,
+        'Estimated total · ' + amountParam
+      ].filter(Boolean).join('\n');
     } else {
       // Came from the interactive trip builder planner
       const vibe = params.get('vibe') || '';
@@ -58,13 +77,6 @@ function initBookingPreFill() {
       const spice = params.get('spice') || '';
       const route = params.get('route') || '';
 
-      function getPkg(v) {
-        if (v === 'adventure') return 'Ocean Adventure Package';
-        if (v === 'heritage') return 'Cultural Triangle Tour';
-        if (v === 'wildlife') return 'Pearl of the Ocean (10 Days)';
-        if (v === 'ayurveda') return 'Ayurveda Wellness Retreat';
-        return 'Custom Private Tour';
-      }
 
       function getTravelers(c) {
         if (c === 'solo') return '1 Person';
@@ -74,25 +86,24 @@ function initBookingPreFill() {
         return '1 Person';
       }
 
-      const recommendedPkg = getPkg(vibe);
+      const recommendedPkg = 'Custom Private Tour';
       if (pkgSelect) pkgSelect.value = recommendedPkg;
-      if (travelSelect) travelSelect.value = getTravelers(companion);
+      if (!travelersParam && travelSelect) travelSelect.value = getTravelers(companion);
       if (requestArea) {
-        requestArea.value = `Hi Travodias! I used your Interactive Itinerary Builder. Here are my preferences:
-- Companion Vibe: ${companion.toUpperCase()}
-- Vacation Vibe: ${vibe.toUpperCase()}
-- Duration: ${duration} Days
-- Accommodation Standard: ${budget.toUpperCase()}
-- Dietary Profile: ${diet.toUpperCase()}
-- Curry Spice Level: ${spice.toUpperCase()}
-- Recommended Route: ${route}
+        requestArea.value = `Hi Travodias! Please help me plan a ${duration}-day trip.
 
-Let's build this bespoke Ceylon tour!`;
+Preferred stops · ${route}
+Travel party · ${companion}
+Interests · ${vibe}
+Accommodation · ${budget === 'comfort' ? 'Boutique' : budget === 'backpacker' ? 'Comfort' : 'Luxury'}
+Diet · ${diet}
+Spice level · ${spice}
+
+Could you confirm the route and send a quote?`;
       }
 
-      currentItineraryDetails.title = `Bespoke: ${recommendedPkg}`;
+      currentItineraryDetails.title = recommendedPkg;
       currentItineraryDetails.price = 'Bespoke Quote';
-      currentItineraryDetails.travelers = getTravelers(companion);
       currentItineraryDetails.tier = budget === 'luxury' ? '5★ Luxury Resort' : (budget === 'comfort' ? '4★ Boutique' : '3★ Homestay');
       currentItineraryDetails.duration = `${duration} Days`;
       currentItineraryDetails.route = route;
@@ -104,7 +115,27 @@ Let's build this bespoke Ceylon tour!`;
       ];
     }
     
+    const count = parseInt(travelersParam,10);
+    if (count > 0 && count <= 100) {
+      const exact = count === 1 ? '1 Person' : count + ' People';
+      if (count > 2) {
+        travelSelect.add(new Option(exact, exact));
+        const item = document.createElement('div');
+        item.className = 'custom-option';
+        item.dataset.value = item.textContent = exact;
+        travelSelect.closest('.custom-select-wrapper').querySelector('.custom-select-dropdown').prepend(item);
+      }
+      travelSelect.value = exact;
+    }
+    currentItineraryDetails.travelers = travelSelect.value;
     renderSummaryCard();
+    travelSelect.onchange = () => {
+      document.getElementById('summary-travelers').textContent = travelSelect.value;
+    };
+    pkgSelect.onchange = () => {
+      document.getElementById('itinerary-summary-card').style.display = 'none';
+      currentItineraryDetails = null;
+    };
   }
   
   // Sync custom selectors after pre-fill runs
@@ -205,8 +236,8 @@ window.clearSummaryCard = function() {
   // Set dropdowns to defaults
   const pkgSelect = document.getElementById('interest-select');
   const travelSelect = document.getElementById('travelers-select');
-  if (pkgSelect) pkgSelect.selectedIndex = 0;
-  if (travelSelect) travelSelect.selectedIndex = 0;
+  if (pkgSelect) pkgSelect.value = 'Custom Private Tour';
+  if (travelSelect) travelSelect.value = '2 People';
 
   // Reset custom selectors
   syncCustomSelects();

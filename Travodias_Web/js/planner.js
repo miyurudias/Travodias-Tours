@@ -16,6 +16,19 @@ function initItineraryPlanner() {
   if (steps.length === 0) return;
   
   let currentStep = 0;
+  let currentTravelersCount = 1;
+  const params = new URLSearchParams(location.search);
+  const stops = params.has('stops') ? [...new Set(params.get('stops').split(','))]
+    .filter(id => Object.hasOwn(tripStops.names,id)).map(id => tripStops.names[id]) : tripStops.route;
+  const routeNote = document.querySelector('.inner-desc');
+  if (stops.length) {
+    routeNote.textContent = 'Your stops · ' + stops.join(' → ');
+    const edit = document.createElement('a');
+    edit.href = 'index.php#build';
+    edit.textContent = 'Edit route';
+    edit.style.textDecoration = 'underline';
+    routeNote.append(' · ',edit);
+  }
   
   const choices = {
     companion: '',
@@ -40,6 +53,8 @@ function initItineraryPlanner() {
       ayurveda: '<i class="fa-solid fa-leaf"></i> Wellness'
     },
     duration: {
+      '3': '3 Days',
+      '7': '7 Days',
       '5': '<i class="fa-solid fa-clock"></i> 5 Days',
       '10': '<i class="fa-solid fa-calendar-days"></i> 10 Days',
       '14': '<i class="fa-solid fa-map"></i> 14 Days'
@@ -90,11 +105,25 @@ function initItineraryPlanner() {
 
   // Option selection handler
   document.querySelectorAll('.option-card').forEach(card => {
+    card.setAttribute('role','button');
+    card.tabIndex = 0;
+    card.setAttribute('aria-pressed','false');
+    card.onkeydown = event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        card.click();
+      }
+    };
     card.addEventListener('click', () => {
       const type = card.dataset.type;
       const val = card.dataset.value;
       
-      card.parentNode.querySelectorAll('.option-card').forEach(c => c.classList.remove('selected'));
+      card.parentNode.querySelectorAll('.option-card').forEach(c => {
+        c.classList.remove('selected');
+        c.setAttribute('aria-pressed','false');
+      });
+      card.setAttribute('aria-pressed','true');
+      if (type === 'companion') currentTravelersCount = {solo:1,couple:2,family:4,friends:6}[val];
       card.classList.add('selected');
       
       choices[type] = val;
@@ -114,6 +143,7 @@ function initItineraryPlanner() {
         }
       }
       
+      if (type === 'spice') generateItineraryBoardingPass();
       updateNavButtons();
     });
   });
@@ -155,8 +185,8 @@ function initItineraryPlanner() {
     
     const passWrap = document.getElementById('boarding-pass-wrap');
     if (idx === steps.length - 1) {
-      nextBtn.innerHTML = 'Complete &amp; Pre-fill Booking <i class="fa-solid fa-paper-plane"></i>';
-      generateItineraryBoardingPass();
+      nextBtn.innerHTML = 'Review enquiry <i class="fa-solid fa-paper-plane"></i>';
+      if (choices.spice) generateItineraryBoardingPass();
     } else {
       nextBtn.innerHTML = 'Next <i class="fa-solid fa-chevron-right"></i>';
       if (passWrap) {
@@ -176,6 +206,7 @@ function initItineraryPlanner() {
         const route = getRoute(choices.vibe, choices.duration);
         const queryParams = new URLSearchParams({
           vibe: choices.vibe,
+          travelers: currentTravelersCount,
           companion: choices.companion,
           duration: choices.duration,
           budget: choices.budget,
@@ -217,7 +248,9 @@ function initItineraryPlanner() {
   });
 
   function getRoute(vibe, duration) {
+    if (stops.length) return stops;
     const d = parseInt(duration) || 10;
+    if (d === 3) return ['Colombo', {heritage:'Kandy',adventure:'Kitulgala',wildlife:'Udawalawe',ayurveda:'Wadduwa'}[vibe], 'Colombo'];
     if (vibe === 'heritage') {
       return d <= 5 
         ? ['Colombo', 'Kandy', 'Sigiriya', 'Colombo']
@@ -263,7 +296,6 @@ function initItineraryPlanner() {
     else if (isComfort) basePerPersonRate = 110;
 
     const transportFlatRate = 50; // flat vehicle cost per day
-    let currentTravelersCount = 1;
 
     function calculateValues() {
       const transportCost = transportFlatRate * days;
@@ -284,7 +316,7 @@ function initItineraryPlanner() {
       <div class="boarding-pass">
         <div class="pass-header">
           <div class="pass-brand">TRAVOD<span>IAS</span></div>
-          <div class="pass-class">${choices.budget.toUpperCase()} · ${choices.vibe.toUpperCase()}</div>
+          <div class="pass-class">${labels.budget[choices.budget]} · ${choices.vibe.toUpperCase()}</div>
         </div>
         <div class="pass-grid">
           <div class="pass-info">
@@ -300,7 +332,7 @@ function initItineraryPlanner() {
             <p>${choices.diet.toUpperCase()}</p>
           </div>
           <div class="pass-route">
-            <label>Your Recommended Route</label>
+            <label>${stops.length ? 'Your preferred stops' : 'Suggested route'}</label>
             <p>${route.join(' ➔ ')}</p>
           </div>
           <div class="pass-info" style="grid-column: span 3;">
@@ -377,7 +409,7 @@ function initItineraryPlanner() {
         const routeStr = route.join(' -> ');
         const waMsg = `Hi Travodias! I built a custom itinerary with your Trip Builder:
 - Route: ${routeStr}
-- Style: ${choices.vibe.toUpperCase()} (${choices.budget.toUpperCase()} class)
+- Style: ${choices.vibe.toUpperCase()} (${choices.budget === 'comfort' ? 'Boutique' : choices.budget === 'backpacker' ? 'Comfort' : 'Luxury'})
 - Travelers: ${currentTravelersCount} (${choices.companion.toUpperCase()})
 - Duration: ${choices.duration} Days
 - Diet: ${choices.diet.toUpperCase()} (Spice: ${choices.spice.toUpperCase()})
@@ -405,6 +437,10 @@ Could you please confirm availability and customize this further for us?`;
     refreshCostSplit();
   }
 
+  document.querySelectorAll('.option-card').forEach(card => {
+    const {type,value} = card.dataset;
+    if (['companion','duration'].includes(type) && params.get(type) === value) card.click();
+  });
   showStep(0);
   updateSummaryBar();
 }

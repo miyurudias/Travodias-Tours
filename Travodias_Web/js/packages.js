@@ -826,6 +826,7 @@ function initCardInteractivity(card) {
     if (bookBtn) {
       const bookingParams = new URLSearchParams({
         interest: pkgName,
+        duration: calcBox.dataset.duration,
         travelers: travelers + (travelers === 1 ? ' Guest' : ' Guests'),
         tier: hotelName,
         meals: mealName,

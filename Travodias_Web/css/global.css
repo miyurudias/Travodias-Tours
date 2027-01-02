@@ -1,9 +1,32 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&display=swap');
 /* ──────────────────────────────────────────────────────────────────────────
    TRAVODIAS TOURS & TRAVELS — GLOBAL DESIGN SYSTEM & STYLES
    ────────────────────────────────────────────────────────────────────────── */
+.route-strip {
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
+  gap:18px; padding:clamp(20px,4vw,36px); margin-bottom:32px; border-radius:20px;
+  background:linear-gradient(105deg,#092e32 10%,#10453deb 65%,#0c393889),
+    url('../assets/ella_train.png') center 56% / cover; color:#fff;
+}
+.route-strip small { color:#ffda8c; font-weight:700; letter-spacing:.16em }
+.route-strip p { margin:6px 0 0; color:white; font-size:clamp(1rem,2vw,1.35rem) }
+.route-strip a { background:#fff5de; color:#113e39; font-weight:600; padding:13px 21px; border-radius:32px }
+.route-strip a:hover { background:#ffda8c }
+.stop-actions {
+  display:flex; flex-wrap:wrap; gap:12px 20px; align-items:center;
+  margin:16px 0; font-size:.95rem; font-weight:600;
+}
+.stop-actions button {
+  font:inherit; cursor:pointer; color:inherit; background:transparent;
+  border:1px solid var(--gold); border-radius:28px; padding:12px 18px;
+}
+.stop-actions button[aria-pressed=true] { background:#124c45; color:white; border-color:#124c45 }
+.stop-actions a { color:inherit; text-decoration:underline; text-underline-offset:5px }
+.stop-actions button:hover { box-shadow:0 0 0 2px var(--gold) }
+
 
 /* ─── GOOGLE FONTS ─── */
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&display=swap');
+
 
 /* ─── MODERN VARIABLES (OKLCH DUAL-THEME) ─── */
 :root {

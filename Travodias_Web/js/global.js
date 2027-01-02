@@ -279,3 +279,34 @@ function initTravoChat() {
     field.focus();
   };
 })();
+// Only destination identifiers are stored. Personal enquiry data stays in the form.
+const tripStops = (() => {
+  const names = {sigiriya:'Sigiriya', kandy:'Kandy', ella:'Ella', downsouth:'Downsouth',
+    yala:'Yala', trinco:'Trincomalee', colombo:'Colombo', jaffna:'Jaffna'};
+  const key = 'travodias.stops';
+  let ids = [];
+  try {
+    const saved = JSON.parse(localStorage.getItem(key));
+    if (Array.isArray(saved)) ids = [...new Set(saved.filter(id =>
+      typeof id === 'string' && Object.hasOwn(names, id)))];
+  } catch {}
+  function set(next) {
+    ids = next.filter(id => Object.hasOwn(names, id));
+    try { localStorage.setItem(key, JSON.stringify(ids)); } catch {}
+    const strip = document.getElementById('saved-stops');
+    if (strip) strip.textContent = ids.map(id => names[id]).join(' → ') || 'Add a stop below to start your route.';
+    document.querySelectorAll('.nav-cta,.mobile-action a[href="index.php#build"]').forEach(link => {
+      link.firstChild.textContent = ids.length ? 'My route (' + ids.length + ') ' : 'Plan Your Trip ';
+    });
+  }
+  set(ids);
+  window.addEventListener('pageshow', event => {
+    if (!event.persisted) return;
+    try {
+      if (localStorage.getItem(key) !== JSON.stringify(ids) && !document.getElementById('booking-form')) {
+        location.reload();
+      }
+    } catch {}
+  });
+  return {names, set, get ids(){return [...ids]}, get route(){return ids.map(id => names[id])}};
+})();

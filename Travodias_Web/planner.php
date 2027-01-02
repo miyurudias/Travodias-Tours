@@ -137,10 +137,18 @@
         <div class="planner-step-content" data-step="duration">
           <h4 class="step-title">How many days are you staying?</h4>
           <div class="option-grid">
+            <div class="option-card" data-type="duration" data-value="3">
+              <span class="option-icon"><i class="fa-solid fa-sun"></i></span>
+              <p class="option-label">Short escape</p><p class="option-desc">3 Days</p>
+            </div>
             <div class="option-card" data-type="duration" data-value="5">
               <span class="option-icon"><i class="fa-solid fa-clock"></i></span>
               <p class="option-label">Express Highlight</p>
               <p class="option-desc">5 Days (Fast Loop)</p>
+            </div>
+            <div class="option-card" data-type="duration" data-value="7">
+              <span class="option-icon"><i class="fa-solid fa-calendar-week"></i></span>
+              <p class="option-label">Island week</p><p class="option-desc">7 Days</p>
             </div>
             <div class="option-card" data-type="duration" data-value="10">
               <span class="option-icon"><i class="fa-solid fa-calendar-days"></i></span>

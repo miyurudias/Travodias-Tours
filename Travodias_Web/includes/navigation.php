@@ -33,7 +33,7 @@
         <li><a href="gallery.php">Gallery</a></li>
         <li><a href="index.php#why">About</a></li>
         <li><a href="contact.php">Contact</a></li>
-        <li class="mobile-action"><a href="contact.php">Plan Your Trip</a></li>
+        <li class="mobile-action"><a href="index.php#build">Plan Your Trip</a></li>
         <li class="mobile-action"><a href="https://wa.me/94716524804"><i class="fa-brands fa-whatsapp wa-icon" aria-hidden="true"></i>WhatsApp</a></li>
       </ul>
     </div>
@@ -43,7 +43,7 @@
       </div>
       <button class="site-search" aria-label="Search Travodias" aria-keyshortcuts="Control+k Meta+k"><i class="fa-solid fa-magnifying-glass"></i><span>Search</span><kbd>Ctrl K</kbd></button>
       <a class="nav-wa" href="https://wa.me/94716524804"><i class="fa-brands fa-whatsapp wa-icon" aria-hidden="true"></i>WhatsApp</a>
-      <a href="contact.php" class="btn btn-gold nav-cta">Plan Your Trip <i class="fa-regular fa-compass"></i></a>
+      <a href="index.php#build" class="btn btn-gold nav-cta">Plan Your Trip <i class="fa-regular fa-compass"></i></a>
       <button class="hamburger" aria-controls="site-menu" aria-expanded="false" aria-label="Toggle Mobile Navigation Menu">
         <span></span>
         <span></span>

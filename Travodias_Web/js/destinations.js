@@ -86,6 +86,29 @@ function fetchDestinationsAndInit() {
     })
     .catch(err => console.warn('Could not load destinations from DB, using fallback local HTML list.', err))
     .finally(() => {
+      grid.querySelectorAll('.dest-detail-row').forEach(row => {
+        if (!Object.hasOwn(tripStops.names, row.id)) return;
+        const actions = document.createElement('div');
+        actions.className = 'stop-actions';
+        const toggle = document.createElement('button');
+        toggle.type = 'button';
+        const review = document.createElement('a');
+        review.href = 'index.php#build';
+        review.textContent = 'Review route →';
+        function refresh() {
+          const saved = tripStops.ids.includes(row.id);
+          toggle.setAttribute('aria-pressed', saved);
+          toggle.textContent = saved ? '✓ On my route · Remove' : '+ Add to my route';
+        }
+        toggle.onclick = () => {
+          const ids = tripStops.ids;
+          tripStops.set(ids.includes(row.id) ? ids.filter(id => id !== row.id) : [...ids,row.id]);
+          refresh();
+        };
+        refresh();
+        actions.append(toggle, review);
+        row.querySelector('.dest-detail-info').append(actions);
+      });
       initDestinationsController();
     });
 }

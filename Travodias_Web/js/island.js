@@ -284,7 +284,7 @@
     <div class="actions"><button id="back">Back</button><button class="sunrise" id="forward">Continue →</button></div></div>
     <aside><small>TRAVODIAS　 /　 BOARDING PASS</small><h3>YOU　✈　CMB</h3><p aria-live="polite"></p><a href="planner.php">Open full planner ↗</a></aside></div>`;
   let step = 0;
-  const selected = [[],[],[]];
+  const selected = [tripStops.route,[],[]];
   const fields = [places.map(p => p.name),['Solo','Couple','Family','Friends'],['3','5','7','10','14']];
   const forward = $('#forward');
   function renderStep() {
@@ -293,6 +293,11 @@
     $('.route-form h3').textContent = ['Where would you love to go?', 'Who is travelling?', 'How many days?'][step];
     $('.picks').innerHTML = fields[step].map((label,i) => `<button ${step ? '' : picture(places[i].file)}>${label}${step === 2 ? ' days' : ''}</button>`).join('');
     function update() {
+      const ids = selected[0].map(name => places.find(place => place.name === name).id);
+      tripStops.set(ids);
+      $('.route-layout aside a').href = 'planner.php?' + new URLSearchParams({
+        stops: ids.join(','), companion: selected[1][0]?.toLowerCase() || '', duration: selected[2][0] || ''
+      });
       forward.disabled = !selected[step].length;
       all('.picks button').forEach((b,i) => b.setAttribute('aria-pressed',selected[step].includes(fields[step][i])));
       $('.route-layout aside p').textContent = [selected[0].join(' → ') || 'Select stops in travel order',selected[1][0],selected[2].length && selected[2][0] + ' days'].filter(Boolean).join('\n\n');
@@ -310,7 +315,9 @@
   forward.onclick = () => {
     if (step < 2) { step++; renderStep(); return; }
     const request = `Please plan a ${selected[2][0]}-day trip for me (${selected[1][0]}). My preferred route is ${selected[0].join(' → ')}.`;
-    location.href = 'contact.php?' + new URLSearchParams({request});
+    location.href = 'contact.php?' + new URLSearchParams({request, interest:'Custom Private Tour',
+      route:selected[0].join(' → '), duration:selected[2][0],
+      travelers: {Solo:1,Couple:2,Family:4,Friends:6}[selected[1][0]]});
   };
   renderStep();
   $('#ready').innerHTML = `<div class="container">${heading('Start planning','Ready to feel <em>Sri Lanka?</em>')}<div class="actions">${plan}${whatsapp}<a href="contact.php">Send an enquiry ↗</a></div></div>`;
