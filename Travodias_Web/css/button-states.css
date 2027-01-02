@@ -3,7 +3,7 @@
   button, summary, [role="button"], input:is([type="button"],[type="submit"],[type="reset"]),
   .btn, a.sunrise, .nav-links a, .nav-wa, .sidebar-nav-item a,
   .footer-whatsapp-btn, .social-link, .custom-select-trigger, .quick-find a
-):not(:disabled,[aria-disabled="true"]):is(:hover,:focus-visible) {
+):not(:disabled,[aria-disabled="true"]):focus-visible {
   outline: 2px solid #ffc449 !important;
   outline-offset: -2px !important;
 }
@@ -12,7 +12,7 @@
 :where(
   .sidebar-nav-item.active a,
   .btn-gold, button[aria-pressed="true"], button.active
-):not(:disabled,[aria-disabled="true"]):is(:hover,:focus-visible) {
+):not(:disabled,[aria-disabled="true"]):focus-visible {
   outline-offset: 2px !important;
 }
 @media (forced-colors: active) {
