@@ -222,29 +222,7 @@ function initLightbox() {
     if (e.key === 'ArrowRight') navigateLightbox(1);
   });
 
-  // Touch Swipe Support
-  let touchStartX = 0;
-  let touchEndX = 0;
-  
-  lightbox.addEventListener('touchstart', (e) => {
-    touchStartX = e.changedTouches[0].screenX;
-  }, { passive: true });
-  
-  lightbox.addEventListener('touchend', (e) => {
-    touchEndX = e.changedTouches[0].screenX;
-    handleSwipe();
-  }, { passive: true });
-  
-  function handleSwipe() {
-    const swipeThreshold = 50; // min distance in px
-    if (touchStartX - touchEndX > swipeThreshold) {
-      // Swiped Left -> Next Image
-      navigateLightbox(1);
-    } else if (touchEndX - touchStartX > swipeThreshold) {
-      // Swiped Right -> Prev Image
-      navigateLightbox(-1);
-    }
-  }
+  onTravelSwipe(lightbox, navigateLightbox);
 }
 
 function initViewSwitcher() {

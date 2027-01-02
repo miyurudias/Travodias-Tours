@@ -38,7 +38,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['theme_action'])) {
                 $success = 'Theme renamed successfully';
             } catch (PDOException $e) {
                 $pdo->rollBack();
-                $error = 'Error renaming theme: ' . $e->getMessage();
+                $error = 'Error renaming theme: ';
             }
         }
     } elseif ($theme_action === 'delete') {
@@ -55,7 +55,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['theme_action'])) {
                 $success = 'Theme deleted successfully';
             } catch (PDOException $e) {
                 $pdo->rollBack();
-                $error = 'Error deleting theme: ' . $e->getMessage();
+                $error = 'Error deleting theme: ';
             }
         }
     }
@@ -65,8 +65,8 @@ $error = '';
 $success = '';
 
 // Handle Delete Package
-if (isset($_GET['action']) && $_GET['action'] === 'delete') {
-    $id = (int)($_GET['id'] ?? 0);
+if (isset($_POST['action']) && $_POST['action'] === 'delete') {
+    $id = (int)($_POST['id'] ?? 0);
     if ($id) {
         $stmt = $pdo->prepare("DELETE FROM `packages` WHERE `id` = ?");
         $stmt->execute([$id]);
@@ -75,7 +75,7 @@ if (isset($_GET['action']) && $_GET['action'] === 'delete') {
 }
 
 // Handle Form Submission
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['form_action'])) {
     $action = $_POST['form_action'] ?? '';
     $id = (int)($_POST['id'] ?? 0);
     $slug = strtolower(preg_replace('/[^a-zA-Z0-9-]/', '', $_POST['slug'] ?? ''));
@@ -245,7 +245,7 @@ require_once __DIR__ . '/header.php';
     <button class="modal-close" onclick="hideForm()"><i class="fa-solid fa-xmark"></i></button>
   </div>
   
-  <form action="packages.php" method="POST" id="pkg-form" class="form-grid" onsubmit="serializeItinerary()">
+  <form action="packages.php" method="POST" id="pkg-form" class="form-grid" onsubmit="serializeItinerary()"><?= csrfField() ?>
     <input type="hidden" name="form_action" id="form_action" value="add">
     <input type="hidden" name="id" id="pkg_id" value="">
     <input type="hidden" name="itinerary" id="itinerary_json" value="[]">
@@ -381,10 +381,10 @@ require_once __DIR__ . '/header.php';
                         onclick="showEditForm(<?php echo htmlspecialchars(json_encode($pkg), ENT_QUOTES, 'UTF-8'); ?>)">
                   <i class="fa-solid fa-pen-to-square"></i> Edit
                 </button>
-                <a href="packages.php?action=delete&id=<?php echo $pkg['id']; ?>" class="btn btn-danger" style="padding: 6px 10px;" 
+                <form method="POST" action="packages.php" style="display:inline"><?= csrfField() ?><input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="<?= (int)$pkg['id'] ?>"><button type="submit" aria-label="Delete" class="btn btn-danger" style="padding: 6px 10px;" 
                    onclick="return confirm('Are you sure you want to delete this package?')">
                   <i class="fa-solid fa-trash-can"></i>
-                </a>
+                </button></form>
               </div>
             </td>
           </tr>
@@ -421,7 +421,7 @@ require_once __DIR__ . '/header.php';
                     <i class="fa-solid fa-pen-to-square"></i> Rename
                   </button>
                   <?php if ($t !== 'Classic'): ?>
-                    <form action="packages.php" method="POST" style="display: inline;" onsubmit="return confirm('Are you sure you want to delete this theme? All packages using this theme will be reset to \'Classic\'.')">
+                    <form action="packages.php" method="POST" style="display: inline;" onsubmit="return confirm('Are you sure you want to delete this theme? All packages using this theme will be reset to \'Classic\'.')"><?= csrfField() ?>
                       <input type="hidden" name="theme_action" value="delete">
                       <input type="hidden" name="theme_name" value="<?php echo htmlspecialchars($t); ?>">
                       <button type="submit" class="btn btn-danger" style="padding: 4px 6px;" title="Delete Theme">
@@ -443,7 +443,7 @@ require_once __DIR__ . '/header.php';
     <h2 class="card-title" style="margin-bottom: 15px;"><i class="fa-solid fa-plus-circle" style="color: var(--gold);"></i> Create Theme</h2>
     <p class="card-subtitle" style="margin-bottom: 20px;">Define a new custom theme/vibe for tour packages.</p>
     
-    <form action="packages.php" method="POST" style="display: flex; flex-direction: column; gap: 15px;">
+    <form action="packages.php" method="POST" style="display: flex; flex-direction: column; gap: 15px;"><?= csrfField() ?>
       <input type="hidden" name="theme_action" value="add">
       <div class="form-group-full">
         <label>Theme Name *</label>

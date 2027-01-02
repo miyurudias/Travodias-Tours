@@ -1,0 +1,8 @@
+DirectoryIndex index.php
+Options -Indexes
+RewriteEngine On
+RewriteRule ^(index|contact|destinations|faq|gallery|packages|planner)\.html$ $1.php [R=301,L]
+RewriteRule ^(?:includes/|admin-os/(?:config|db|header|footer)\.php|\.)(?:.*)$ - [F,L,NC]
+<FilesMatch "(?i)\.(sql|md|log|ini|env|bak|sqlite|zip)$">
+    Require all denied
+</FilesMatch>

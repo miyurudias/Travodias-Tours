@@ -9,8 +9,8 @@ $error = '';
 $success = '';
 
 // Handle Delete FAQ
-if (isset($_GET['action']) && $_GET['action'] === 'delete') {
-    $id = (int)($_GET['id'] ?? 0);
+if (isset($_POST['action']) && $_POST['action'] === 'delete') {
+    $id = (int)($_POST['id'] ?? 0);
     if ($id) {
         $stmt = $pdo->prepare("DELETE FROM `faqs` WHERE `id` = ?");
         $stmt->execute([$id]);
@@ -19,7 +19,7 @@ if (isset($_GET['action']) && $_GET['action'] === 'delete') {
 }
 
 // Handle Form Submission
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['form_action'])) {
     $action = $_POST['form_action'] ?? '';
     $id = (int)($_POST['id'] ?? 0);
     $category = trim($_POST['category'] ?? 'General');
@@ -74,7 +74,7 @@ require_once __DIR__ . '/header.php';
     <button class="modal-close" onclick="hideForm()"><i class="fa-solid fa-xmark"></i></button>
   </div>
   
-  <form action="faqs.php" method="POST" class="form-grid" style="max-width: 600px;">
+  <form action="faqs.php" method="POST" class="form-grid" style="max-width: 600px;"><?= csrfField() ?>
     <input type="hidden" name="form_action" id="form_action" value="add">
     <input type="hidden" name="id" id="faq_id" value="">
     
@@ -139,10 +139,10 @@ require_once __DIR__ . '/header.php';
                           onclick="showEditForm(<?php echo htmlspecialchars(json_encode($faq), ENT_QUOTES, 'UTF-8'); ?>)">
                     <i class="fa-solid fa-pen-to-square"></i> Edit
                   </button>
-                  <a href="faqs.php?action=delete&id=<?php echo $faq['id']; ?>" class="btn btn-danger" style="padding: 6px 10px;" 
+                  <form method="POST" action="faqs.php" style="display:inline"><?= csrfField() ?><input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="<?= (int)$faq['id'] ?>"><button type="submit" aria-label="Delete" class="btn btn-danger" style="padding: 6px 10px;" 
                      onclick="return confirm('Are you sure you want to delete this FAQ item?')">
                     <i class="fa-solid fa-trash-can"></i>
-                  </a>
+                  </button></form>
                 </div>
               </td>
             </tr>

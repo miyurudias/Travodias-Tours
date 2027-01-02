@@ -12,7 +12,7 @@ function initToolkit() {
     kandy: { temp: 24, desc: 'Misty Highlands' },
     sigiriya: { temp: 29, desc: 'Clear Skies' },
     ella: { temp: 18, desc: 'Cool Breeze' },
-    galle: { temp: 28, desc: 'Tropical Coastline' },
+    downsouth: { temp: 28, desc: 'Tropical Coastline' },
     trinco: { temp: 32, desc: 'Sunny Beach Front' }
   };
 

@@ -1,32 +1,49 @@
-/* ──────────────────────────────────────────────────────────────────────────
-   TRAVODIAS TOURS & TRAVELS — ADMIN PANEL DESIGN SYSTEM & STYLES (DARK/GLASS)
-   ────────────────────────────────────────────────────────────────────────── */
-
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap');
 
 :root {
-  --bg-dark: oklch(14% 0.02 240);       /* #0B1522 - Midnight Blue */
-  --bg-darker: oklch(10% 0.02 245);     /* #080D16 - Deep Midnight */
-  --bg-glass: rgba(13, 22, 37, 0.55);   /* Semi-transparent Dark */
-  --bg-glass-card: rgba(18, 30, 51, 0.45);
-  --bg-glass-hover: rgba(200, 160, 32, 0.06);
-  --gold: oklch(76% 0.16 82);           /* Sunset Gold Accent */
-  --gold-light: oklch(82% 0.14 85);
-  --gold-glow: rgba(200, 160, 32, 0.12);
-  --border-light: rgba(200, 160, 32, 0.12);
-  --border-hover: rgba(200, 160, 32, 0.35);
-  --text-primary: oklch(95% 0.01 70);
-  --text-secondary: oklch(78% 0.02 70);
-  --text-muted: oklch(55% 0.02 70);
-  --font-serif: 'Playfair Display', Georgia, serif;
-  --font-sans: 'Outfit', sans-serif;
-  --transition-smooth: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  
-  /* Status Colors */
-  --color-new: #38bdf8;
-  --color-progress: #fbbf24;
-  --color-contacted: #c084fc;
-  --color-closed: #34d399;
+  color-scheme: light;
+  --bg-dark: #fff;
+  --bg-darker: #f7f5ef;
+  --text-primary: #102735;
+  --text-secondary: #304c5b;
+  --text-muted: #506572;
+  --border-light: #d7dfe0;
+  --border-hover: #778c96;
+  --gold: #914000;
+  --gold-light: #843500;
+  --gold-glow: #fff0cb;
+  --sun: #ffc449;
+  --danger: #a01c26;
+  --color-new: #005c89;
+  --color-progress: #774100;
+  --color-contacted: #663399;
+  --color-closed: #066043;
+  --font-sans: 'Outfit', system-ui, sans-serif;
+  --font-serif: var(--font-sans);
+  --transition-smooth: color .18s, background-color .18s, border-color .18s, transform .18s;
+}
+:root.dark-theme {
+  color-scheme: dark;
+  --bg-dark: #142e3e;
+  --bg-darker: #0a1d29;
+  --text-primary: #fffaf0;
+  --text-secondary: #e0ebf1;
+  --text-muted: #b7cbd5;
+  --border-light: #395868;
+  --border-hover: #819eae;
+  --gold: #ffc449;
+  --gold-light: #ffdb8a;
+  --gold-glow: #403522;
+  --danger: #ffb0af;
+  --color-new: #80d6ff;
+  --color-progress: #ffda7e;
+  --color-contacted: #e2c0ff;
+  --color-closed: #78e9bc;
+}
+:root {
+  --bg-glass: var(--bg-dark);
+  --bg-glass-card: var(--bg-dark);
+  --bg-glass-hover: var(--gold-glow);
 }
 
 /* Base resets & layout */
@@ -308,7 +325,7 @@ button, input, select, textarea {
   text-align: left;
 }
 .admin-table th {
-  background: rgba(13, 22, 37, 0.8);
+  background: var(--bg-dark);
   padding: 16px 20px;
   font-size: 0.85rem;
   color: var(--text-secondary);
@@ -357,15 +374,13 @@ button, input, select, textarea {
   border: 1px solid transparent;
   transition: var(--transition-smooth);
 }
-.btn-gold {
-  background: var(--gold);
-  color: var(--bg-darker);
-  font-weight: 600;
+.btn-gold, .sidebar-nav-item.active a {
+  background: var(--sun);
+  color: #102735;
+  border-color: transparent;
+  font-weight: 700;
 }
-.btn-gold:hover {
-  background: var(--gold-light);
-  transform: translateY(-2px);
-}
+.btn-gold:hover {background: #ffaf38}
 .btn-outline {
   background: transparent;
   border-color: var(--border-light);
@@ -378,30 +393,30 @@ button, input, select, textarea {
 }
 .btn-danger {
   background: rgba(239, 68, 68, 0.15);
-  color: #f87171;
+  color: var(--danger);
   border: 1px solid rgba(239, 68, 68, 0.3);
 }
 .btn-danger:hover {
   background: rgba(239, 68, 68, 0.3);
-  color: #fff;
+  color: var(--text-primary);
 }
 .btn-whatsapp {
   background: rgba(37, 211, 102, 0.15);
-  color: #4ade80;
+  color: var(--color-closed);
   border: 1px solid rgba(37, 211, 102, 0.3);
 }
 .btn-whatsapp:hover {
   background: rgba(37, 211, 102, 0.3);
-  color: #fff;
+  color: var(--text-primary);
 }
 .btn-email {
   background: rgba(14, 165, 233, 0.15);
-  color: #38bdf8;
+  color: var(--color-new);
   border: 1px solid rgba(14, 165, 233, 0.3);
 }
 .btn-email:hover {
   background: rgba(14, 165, 233, 0.3);
-  color: #fff;
+  color: var(--text-primary);
 }
 .btn-group {
   display: flex;
@@ -431,7 +446,7 @@ label {
   font-weight: 500;
 }
 .form-control {
-  background: rgba(13, 22, 37, 0.7);
+  background: var(--bg-dark);
   border: 1px solid var(--border-light);
   border-radius: 8px;
   padding: 12px 16px;
@@ -442,7 +457,7 @@ label {
 .form-control:focus {
   border-color: var(--gold);
   box-shadow: 0 0 10px rgba(200, 160, 32, 0.1);
-  background: rgba(18, 30, 51, 0.9);
+  background: var(--bg-dark);
 }
 textarea.form-control {
   resize: vertical;
@@ -563,74 +578,21 @@ textarea.form-control {
   position: absolute;
   right: 20px;
   top: 20px;
-  color: #f87171;
+  color: var(--danger);
   background: transparent;
   border: none;
   cursor: pointer;
 }
 
-/* Login screen custom wrapper */
-.login-container {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: radial-gradient(circle at center, var(--bg-dark) 0%, var(--bg-darker) 100%);
-  padding: 20px;
-}
-.login-card {
-  width: 100%;
-  max-width: 420px;
-  background: rgba(11, 21, 34, 0.6);
-  border: 1px solid var(--border-light);
-  backdrop-filter: blur(20px);
-  border-radius: 24px;
-  padding: 40px;
-  display: flex;
-  flex-direction: column;
-  gap: 25px;
-  box-shadow: var(--shadow-glow), 0 20px 40px -15px rgba(0,0,0,0.5);
-  animation: floatCard 4s ease-in-out infinite alternate;
-}
-@keyframes floatCard {
-  from { transform: translateY(0); }
-  to { transform: translateY(-8px); }
-}
-.login-logo {
-  text-align: center;
-  font-family: var(--font-serif);
-  font-size: 2rem;
-  color: var(--text-primary);
-}
-.login-logo span {
-  color: var(--gold);
-}
 .login-alert {
   background: rgba(239, 68, 68, 0.1);
-  color: #f87171;
+  color: var(--danger);
   border: 1px solid rgba(239, 68, 68, 0.2);
   padding: 12px 16px;
   border-radius: 8px;
   font-size: 0.88rem;
   text-align: center;
 }
-
-/* Responsive sidebar tweaks */
-@media (max-width: 768px) {
-  .admin-layout {
-    grid-template-columns: 1fr;
-  }
-  .admin-sidebar {
-    display: none; /* simple toggle or burger bar is handled in full systems */
-  }
-  .admin-main {
-    padding: 20px;
-  }
-}
-
-/* ──────────────────────────────────────────────────────────────────────────
-   TRAVODIAS ADMIN — NEW PREMIUM USER EXPERIENCE & CUSTOM COMPONENT OVERRIDES
-   ────────────────────────────────────────────────────────────────────────── */
 
 /* 1. Improved Dropdown Select Wrapper & Styled Selects */
 select.form-control {
@@ -646,7 +608,7 @@ select.form-control {
 
 select.form-control:hover {
   border-color: var(--border-hover);
-  background-color: rgba(18, 30, 51, 0.7);
+  background-color: var(--bg-dark);
 }
 
 select.form-control option {
@@ -683,7 +645,7 @@ select.form-control option {
   align-items: center;
   justify-content: center;
   gap: 10px;
-  background: rgba(13, 22, 37, 0.8);
+  background: var(--bg-dark);
   border: 1px solid var(--border-light);
   border-radius: 8px;
   padding: 12px 18px;
@@ -758,7 +720,7 @@ select.form-control option {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: rgba(13, 22, 37, 0.5);
+  background: var(--bg-dark);
 }
 
 .picker-modal-header h3 {
@@ -769,7 +731,7 @@ select.form-control option {
 
 .picker-modal-search {
   padding: 16px 24px;
-  background: rgba(13, 22, 37, 0.4);
+  background: var(--bg-dark);
   border-bottom: 1px solid var(--border-light);
 }
 
@@ -777,7 +739,7 @@ select.form-control option {
   display: flex;
   overflow-x: auto;
   border-bottom: 1px solid var(--border-light);
-  background: rgba(13, 22, 37, 0.2);
+  background: var(--bg-dark);
   scrollbar-width: none; /* Firefox */
 }
 
@@ -862,7 +824,7 @@ select.form-control option {
   pointer-events: auto;
   min-width: 320px;
   max-width: 420px;
-  background: rgba(11, 21, 34, 0.85);
+  background: var(--bg-dark);
   border: 1px solid var(--border-light);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
@@ -893,10 +855,10 @@ select.form-control option {
 .toast-success .toast-icon { color: var(--color-closed); }
 
 .toast-error {
-  border-left: 4px solid #f87171;
+  border-left: 4px solid var(--danger);
   box-shadow: 0 10px 30px rgba(239, 68, 68, 0.08);
 }
-.toast-error .toast-icon { color: #f87171; }
+.toast-error .toast-icon { color: var(--danger); }
 
 .toast-info {
   border-left: 4px solid var(--color-new);
@@ -986,7 +948,7 @@ select.form-control option {
   justify-content: center;
   margin: 0 auto 20px auto;
   font-size: 1.8rem;
-  color: #f87171;
+  color: var(--danger);
 }
 
 .confirm-title {
@@ -1115,3 +1077,89 @@ select.form-control option {
   }
 }
 
+
+/* Shared Travodias branding and account controls */
+.brand-row {display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand-row a {min-width:0;display:block}
+.brand-row img {display:block;width:100%;max-width:210px;background:#fff;border-radius:14px}
+.theme-toggle,.menu-switch {
+  min-height:44px;min-width:44px;border:1px solid var(--border-light);
+  border-radius:24px;background:var(--bg-darker);cursor:pointer;font-weight:600;font-size:1rem
+}
+.theme-toggle {flex:none}
+.theme-toggle:hover,.menu-switch:hover {background:var(--gold-glow)}
+.menu-switch {display:none;padding:0 15px}
+:focus-visible,.form-control:focus-visible {outline:3px solid var(--color-new);outline-offset:3px}
+
+/* Sign in */
+.login-container {display:grid;place-items:center;min-height:100vh;min-height:100dvh;padding:4vw}
+.login-shell {
+  display:grid;grid-template-columns:1fr 1.05fr;width:min(100%,990px);
+  border-radius:28px;overflow:hidden;background:var(--bg-dark);
+  box-shadow:0 22px 65px #1027351c;border:1px solid var(--border-light)
+}
+.login-photo {
+  display:flex;align-items:flex-end;padding:30px;
+  background:linear-gradient(transparent 60%,#081f30db),url('../assets/sigiriya_rock.png') center/cover
+}
+.login-photo span {color:white;font-weight:600;display:flex;align-items:center;gap:12px}
+.login-photo span:before {content:"";width:32px;height:3px;background:var(--sun)}
+.login-card {padding:clamp(24px,4vw,56px);display:grid;gap:26px;min-width:0}
+.login-card h1 {font-size:clamp(1.9rem,4vw,2.55rem);letter-spacing:-.035em;line-height:1.15;margin:6px 0 10px}
+.login-card p {color:var(--text-secondary)}
+.login-card .eyebrow {font-size:.78rem;letter-spacing:.17em;text-transform:uppercase;font-weight:700;color:var(--gold)}
+.login-card .btn {border-radius:28px;font-size:1.05rem}
+.back-link {justify-self:center;font-weight:600;color:var(--text-secondary)}
+.back-link:hover {text-decoration:underline}
+
+/* Management pages */
+.admin-layout {grid-template-columns:270px minmax(0,1fr)}
+.admin-sidebar {background:var(--bg-dark);padding:24px 18px;overflow-y:auto;height:100dvh}
+#admin-navigation {display:flex;flex-direction:column;flex:1;padding-top:28px;gap:24px}
+.sidebar-nav {gap:4px}
+.sidebar-nav-item a {padding:11px 15px;border-radius:24px}
+.sidebar-nav-item i {width:20px;text-align:center}
+.admin-profile {overflow-wrap:anywhere}
+.admin-main {min-width:0;padding:clamp(18px,3vw,46px);gap:24px;overflow:visible}
+.admin-header,.card-header-row,.btn-group,.filter-controls,.picker-container {flex-wrap:wrap;gap:12px}
+.admin-title-wrap h1 {letter-spacing:-.035em;line-height:1.2;font-size:clamp(1.8rem,3vw,2.4rem)}
+.dashboard-row {grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:20px}
+.admin-card,.stat-card {min-width:0;backdrop-filter:none;box-shadow:0 6px 18px #10273508}
+.admin-card {padding:clamp(16px,2vw,28px)}
+.table-wrap {max-width:100%;overflow-x:auto}
+.admin-table th {background:var(--bg-darker);color:var(--text-secondary);font-size:.84rem}
+.admin-table td {font-size:.95rem;color:var(--text-primary)}
+.admin-table tbody tr:hover {background:var(--bg-darker)}
+.btn {min-height:42px;border-radius:22px;font-weight:600}
+.btn-outline {border-color:var(--border-hover)}
+.form-group,.form-control,.form-group-full,.filter-controls,.search-wrap {min-width:0}
+.form-control {width:100%;font-size:1rem;border-color:var(--border-hover);border-radius:12px}
+.form-control::placeholder {color:var(--text-muted);opacity:1}
+label {font-weight:600;font-size:.96rem}
+select.form-control,select.form-control:focus {appearance:auto;background-image:none;padding-right:12px}
+.loading-text {color:#fff}
+@media(max-width:1100px) {
+  .dashboard-row {grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:900px) {
+  .admin-layout {display:block}
+  .admin-sidebar {position:static;height:auto;padding:14px 18px;border-bottom:1px solid var(--border-light)}
+  .menu-switch {display:block}
+  #admin-navigation:not(.expanded) {display:none}
+  .admin-sidebar img {max-width:175px}
+  .sidebar-nav {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr))}
+}
+@media(max-width:760px) {
+  .login-shell {grid-template-columns:minmax(0,1fr);max-width:480px}
+  .login-photo {height:clamp(100px,19vh,155px);padding:12px 22px}
+  .login-card {gap:20px}
+  .form-grid,.admin-main [style*="grid-template-columns"] {grid-template-columns:minmax(0,1fr)!important}
+  .form-grid > * {grid-column:1/-1!important}
+  .filters-row > *, .filter-controls > * {width:100%;max-width:100%}
+  .admin-card,.modal-body,.modal-header {padding:16px}
+  .admin-main {padding:14px}
+  .toast {min-width:0;max-width:90vw}
+}
+@media(max-height:620px) and (max-width:760px) {
+  .login-photo {display:none}
+}

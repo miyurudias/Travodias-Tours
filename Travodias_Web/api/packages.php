@@ -3,10 +3,8 @@
  * Travodias Tours — Tour Packages API
  */
 
-header('Content-Type: application/json');
-header('Access-Control-Allow-Origin: *');
-
-require_once __DIR__ . '/../admin-os/db.php';
+define('PUBLIC_API', 'GET');
+require __DIR__.'/../includes/api.php';
 
 try {
     $stmt = $pdo->query("SELECT * FROM `packages` ORDER BY `id` ASC");
@@ -19,19 +17,23 @@ try {
         $p['basePrice'] = (int)$p['base_price'];
         $p['tagIcon'] = $p['tag_icon'];
         
-        // Decode JSON columns
-        $p['route'] = json_decode($p['route'], true) ?? [];
-        $p['itinerary'] = json_decode($p['itinerary'], true) ?? [];
-        $p['inclusions'] = json_decode($p['inclusions'], true) ?? [];
-        $p['activities'] = json_decode($p['activities'], true) ?? [];
-        
+        foreach (['route','itinerary','inclusions','activities'] as $key) {
+            $raw = $p[$key] ?? '[]';
+            $items = json_decode($raw, true);
+            // Old SQLite previews retained MySQL's escaped double quotes.
+            if ($items === null && $pdo->getAttribute(PDO::ATTR_DRIVER_NAME) === 'sqlite') {
+                $items = json_decode(str_replace('\"', '"', $raw), true);
+            }
+            $p[$key] = is_array($items) ? $items : [];
+        }
+
         // Clean up internal snake_case fields not needed on frontend
         unset($p['base_price']);
         unset($p['tag_icon']);
     }
     
-    echo json_encode($packages);
+    sendPublicContent($packages);
 } catch (PDOException $e) {
     http_response_code(500);
-    echo json_encode(['error' => 'Database error: ' . $e->getMessage()]);
+    echo json_encode(['error' => 'Service unavailable.']);
 }

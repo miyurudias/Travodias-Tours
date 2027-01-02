@@ -38,7 +38,7 @@ $recentInquiries = $pdo->query("SELECT * FROM `inquiries` ORDER BY `id` DESC LIM
 <div class="admin-header">
   <div class="admin-title-wrap">
     <h1>Dashboard</h1>
-    <p>Welcome to your Travodias Ceylon Tour Manager panel.</p>
+    <p>Review your latest inquiries and manage tours.</p>
   </div>
   <div style="font-size: 0.9rem; color: var(--text-secondary); background: var(--bg-glass-card); padding: 8px 16px; border-radius: 8px; border: 1px solid var(--border-light);">
     <i class="fa-solid fa-calendar-days"></i> <?php echo date('l, d F Y'); ?>

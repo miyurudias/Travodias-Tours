@@ -250,12 +250,6 @@ window.submitBookingForm = function() {
   const travelDate = document.getElementById('date-input')?.value || '';
   const requests = document.getElementById('requests-text')?.value || '';
   
-  // Generate random reference code as a fallback
-  const randNum = Math.floor(1000 + Math.random() * 9000);
-  const randChars = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
-  const randChar = randChars.charAt(Math.floor(Math.random() * randChars.length));
-  const fallbackRefCode = `TRV-${randNum}${randChar}`;
-
   // Prepare payload
   const payload = {
     first_name: firstName,
@@ -266,8 +260,7 @@ window.submitBookingForm = function() {
     travelers: travelers,
     travel_date: travelDate,
     interest_package: selectedPkg,
-    requests: requests,
-    reference_code: fallbackRefCode
+    requests: requests
   };
 
   // Submit via AJAX
@@ -281,7 +274,8 @@ window.submitBookingForm = function() {
   .then(res => res.json())
   .then(data => {
     restoreSubmitBtn();
-    const refCode = data.reference_code || fallbackRefCode;
+    if (!data.success || !data.reference_code) throw new Error('Unconfirmed');
+    const refCode = data.reference_code;
     
     // Populate reference code in modal
     const refCodeEl = document.getElementById('modal-ref-code');
@@ -290,7 +284,7 @@ window.submitBookingForm = function() {
     // Update summary details paragraph in modal
     const detailsEl = document.getElementById('modal-details-summary');
     if (detailsEl) {
-      detailsEl.innerHTML = `Hi <strong>${firstName}</strong>, we have registered your interest in the <strong>${selectedPkg}</strong>. Your Booking Reference is <strong>${refCode}</strong>. A Ceylon travel specialist will email you a tailored quote and itinerary within 2 hours.`;
+      detailsEl.textContent = `Hi ${firstName}, your enquiry for ${selectedPkg} was saved. Your booking reference is ${refCode}.`;
     }
 
     // Pre-fill WhatsApp quick link
@@ -309,35 +303,11 @@ window.submitBookingForm = function() {
       }
     }
   })
-  .catch(err => {
+  .catch(() => {
     restoreSubmitBtn();
-    console.warn('Error submitting inquiry to DB, using client-side simulation:', err);
-    // Fallback display
-    const refCode = fallbackRefCode;
-    const refCodeEl = document.getElementById('modal-ref-code');
-    if (refCodeEl) refCodeEl.textContent = refCode;
-
-    const detailsEl = document.getElementById('modal-details-summary');
-    if (detailsEl) {
-      detailsEl.innerHTML = `Hi <strong>${firstName}</strong>, we have registered your interest in the <strong>${selectedPkg}</strong>. Your Booking Reference is <strong>${refCode}</strong>. A Ceylon travel specialist will email you a tailored quote and itinerary within 2 hours.`;
-    }
-
-    const whatsappBtn = document.getElementById('modal-whatsapp-btn');
-    if (whatsappBtn) {
-      const waText = `Hi Travodias! I just requested a booking on your website. My Booking Reference is ${refCode} for the "${selectedPkg}". Please check my request. Thank you!`;
-      whatsappBtn.href = `https://wa.me/94716524804?text=${encodeURIComponent(waText)}`;
-    }
-
-    const modal = document.getElementById('success-modal');
-    if (modal) {
-      modal.classList.add('active');
-      if (typeof gsap !== 'undefined') {
-        gsap.fromTo('.modal-card', { scale: 0.8, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: 'back.out(1.2)' });
-      }
-    }
+    alert('We could not confirm your enquiry. Check your details and try again or contact us on WhatsApp.');
   });
 };
-
 window.closeSuccessModal = function() {
   const modal = document.getElementById('success-modal');
   if (modal) {

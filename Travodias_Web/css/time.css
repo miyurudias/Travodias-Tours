@@ -1,0 +1,29 @@
+:root {
+  --bg-nav: color-mix(in srgb, var(--bg-dark) 92%, transparent);
+  --bg-nav-mobile: var(--bg-dark);
+  --gold-glow: color-mix(in srgb, var(--gold) 14%, transparent);
+  --border-light: color-mix(in srgb, var(--gold) 19%, transparent);
+  --border-hover: color-mix(in srgb, var(--gold) 55%, transparent);
+  --text-muted: #585b61;
+  --text-on-gold: white;
+}
+:root.dark-theme {
+  --text-muted: #b6baca;
+  --text-on-gold: #101324;
+}
+
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border-hover);
+  border-radius: 50%;
+  color: var(--text-primary);
+  background: var(--bg-dark);
+  cursor: pointer;
+  font-size: 17px;
+}
+.theme-toggle:hover { border-color: var(--gold); }
+.theme-toggle:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.dark-theme .theme-toggle { color: var(--sun); }

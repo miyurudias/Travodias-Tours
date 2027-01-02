@@ -497,7 +497,7 @@ function init3DMap() {
     [[-1.8, 1.6], [-1.4, 1.7], [-1.0, 1.5]],
     // Colombo / Kalutara
     [[-1.8, 2.2], [-1.4, 2.2], [-1.0, 2.3]],
-    // Galle / Matara
+    // Downsouth / Matara
     [[-0.6, 3.8], [-0.5, 3.3], [-0.4, 3.0]],
     // Matara / Hambantota
     [[0.3, 3.8], [0.4, 3.3], [0.5, 2.9]],
@@ -535,7 +535,7 @@ function init3DMap() {
     sigiriya: { x: 0.055, z:-0.161, py: 0.25 + getHeightAt(0.055, -0.161), name: 'Sigiriya', lat: 7.9570, lon: 80.7603, province: 'Central Province', district: 'Matale District' },
     ella:     { x: 0.626, z: 2.019, py: 0.25 + getHeightAt(0.626, 2.019), name: 'Ella', lat: 6.8722, lon: 81.0477, province: 'Uva Province', district: 'Badulla District' },
     yala:     { x: 1.374, z: 3.008, py: 0.25 + getHeightAt(1.374, 3.008), name: 'Yala', lat: 6.3690, lon: 81.5173, province: 'Southern Province', district: 'Hambantota District' },
-    galle:    { x:-1.024, z: 3.646, py: 0.25 + getHeightAt(-1.024, 3.646), name: 'Galle Fort', lat: 6.0535, lon: 80.2176, province: 'Southern Province', district: 'Galle District' },
+    downsouth:    { x:-1.024, z: 3.646, py: 0.25 + getHeightAt(-1.024, 3.646), name: 'Downsouth Fort', lat: 6.0535, lon: 80.2176, province: 'Southern Province', district: 'Downsouth District' },
     trinco:   { x: 0.964, z:-1.422, py: 0.25 + getHeightAt(0.964, -1.422), name: 'Trincomalee', lat: 8.5873, lon: 81.2152, province: 'Eastern Province', district: 'Trincomalee District' },
     jaffna:   { x:-1.415, z:-3.570, py: 0.25 + getHeightAt(-1.415, -3.570), name: 'Jaffna', lat: 9.6615, lon: 80.0255, province: 'Northern Province', district: 'Jaffna District' }
   };
@@ -546,7 +546,7 @@ function init3DMap() {
     sigiriya: 'central',
     ella: 'uva',
     yala: 'southern',
-    galle: 'southern',
+    downsouth: 'southern',
     trinco: 'eastern',
     jaffna: 'northern'
   };
@@ -816,7 +816,7 @@ function init3DMap() {
 
   /* Default visualizer route on page load */
   setTimeout(() => {
-    window.highlightMapRoute(['colombo', 'kandy', 'sigiriya', 'trinco', 'ella', 'yala', 'galle', 'colombo']);
+    window.highlightMapRoute(['colombo', 'kandy', 'sigiriya', 'trinco', 'ella', 'yala', 'downsouth', 'colombo']);
   }, 1500);
 
   /* Map Render Loop */
@@ -856,135 +856,23 @@ function init3DMap() {
   }
   mapAnimate();
 
-  /* ScrollTrigger Navigation Sync (Desktop Only) */
-  if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined' && window.innerWidth > 1024) {
-    document.querySelectorAll('.city-panel').forEach(panel => {
-      const cityKey = panel.dataset.city;
-      const pin = pins[cityKey];
-      if (!pin) return;
-
-      const enterHandler = () => {
-        panel.classList.add('active');
-        pin.userData.active = true;
-        activeCityKey = cityKey;
-        
-        gsap.to(pin.scale, { x: 1.15, y: 1.15, z: 1.15, duration: 0.65, ease: 'back.out(2.4)' });
-
-        focusOnCity(cityKey);
-
-        const provKey = CITY_TO_PROVINCE[cityKey];
-        if (provKey) {
-          highlightProvince(provKey);
-        }
-
-        // Highlight segment focusing on active city panel
-        if (cityKey === 'colombo') highlightMapRoute(['colombo', 'galle']);
-        else if (cityKey === 'galle') highlightMapRoute(['colombo', 'galle', 'yala']);
-        else if (cityKey === 'yala') highlightMapRoute(['galle', 'yala', 'ella']);
-        else if (cityKey === 'ella') highlightMapRoute(['yala', 'ella', 'kandy']);
-        else if (cityKey === 'kandy') highlightMapRoute(['ella', 'kandy', 'sigiriya']);
-        else if (cityKey === 'sigiriya') highlightMapRoute(['kandy', 'sigiriya', 'trinco']);
-        else if (cityKey === 'trinco') highlightMapRoute(['sigiriya', 'trinco', 'jaffna']);
-        else if (cityKey === 'jaffna') highlightMapRoute(['trinco', 'jaffna', 'colombo']);
-      };
-
-      const leaveHandler = () => {
-        panel.classList.remove('active');
-        pin.userData.active = false;
-        if (activeCityKey === cityKey) activeCityKey = null;
-        
-        gsap.to(pin.scale, { x: 0, y: 0, z: 0, duration: 0.35, ease: 'power2.in' });
-      };
-
-      ScrollTrigger.create({
-        trigger: panel,
-        start: 'top 65%',
-        end: 'bottom 35%',
-        onEnter: enterHandler,
-        onEnterBack: enterHandler,
-        onLeave: leaveHandler,
-        onLeaveBack: leaveHandler
-      });
+  // The photo panel and map share a single destination selection.
+  function selectCity(cityKey) {
+    if (!pins[cityKey]) return;
+    activeCityKey = cityKey;
+    Object.entries(pins).forEach(([key, pin]) => {
+      pin.userData.active = key === cityKey;
+      const scale = pin.userData.active ? 1.15 : 0.65;
+      pin.scale.setScalar(scale);
     });
+    focusOnCity(cityKey);
+    highlightProvince(CITY_TO_PROVINCE[cityKey]);
+    const loop = ["colombo","downsouth","yala","ella","kandy","sigiriya","trinco","jaffna","colombo"];
+    const i = loop.indexOf(cityKey);
+    highlightMapRoute(loop.slice(Math.max(i - 1, 0), i + 2));
   }
-
-  /* Mobile Horizontal Scroll Activator (Touch viewports <= 1024px) */
-  if (window.innerWidth <= 1024) {
-    const citiesContainer = document.querySelector('.map-scroll-cities');
-    if (citiesContainer) {
-      let scrollTimeout;
-      citiesContainer.addEventListener('scroll', () => {
-        clearTimeout(scrollTimeout);
-        scrollTimeout = setTimeout(() => {
-          const containerRect = citiesContainer.getBoundingClientRect();
-          const containerCenter = containerRect.left + containerRect.width / 2;
-          
-          let closestPanel = null;
-          let closestDist = Infinity;
-          
-          document.querySelectorAll('.city-panel').forEach(panel => {
-            const rect = panel.getBoundingClientRect();
-            const panelCenter = rect.left + rect.width / 2;
-            const dist = Math.abs(panelCenter - containerCenter);
-            if (dist < closestDist) {
-              closestDist = dist;
-              closestPanel = panel;
-            }
-          });
-          
-          if (closestPanel && closestPanel.dataset.city !== activeCityKey) {
-            const cityKey = closestPanel.dataset.city;
-            activeCityKey = cityKey;
-            
-            document.querySelectorAll('.city-panel').forEach(p => p.classList.remove('active'));
-            closestPanel.classList.add('active');
-            
-            Object.keys(pins).forEach(k => {
-              const pin = pins[k];
-              if (k === cityKey) {
-                pin.userData.active = true;
-                gsap.to(pin.scale, { x: 1.15, y: 1.15, z: 1.15, duration: 0.65, ease: 'back.out(2.4)' });
-              } else {
-                pin.userData.active = false;
-                gsap.to(pin.scale, { x: 0, y: 0, z: 0, duration: 0.35, ease: 'power2.in' });
-              }
-            });
-
-            focusOnCity(cityKey);
-
-            const provKey = CITY_TO_PROVINCE[cityKey];
-            if (provKey) {
-              highlightProvince(provKey);
-            }
-            
-            if (cityKey === 'colombo') highlightMapRoute(['colombo', 'galle']);
-            else if (cityKey === 'galle') highlightMapRoute(['colombo', 'galle', 'yala']);
-            else if (cityKey === 'yala') highlightMapRoute(['galle', 'yala', 'ella']);
-            else if (cityKey === 'ella') highlightMapRoute(['yala', 'ella', 'kandy']);
-            else if (cityKey === 'kandy') highlightMapRoute(['ella', 'kandy', 'sigiriya']);
-            else if (cityKey === 'sigiriya') highlightMapRoute(['kandy', 'sigiriya', 'trinco']);
-            else if (cityKey === 'trinco') highlightMapRoute(['sigiriya', 'trinco', 'jaffna']);
-            else if (cityKey === 'jaffna') highlightMapRoute(['trinco', 'jaffna', 'colombo']);
-          }
-        }, 80);
-      });
-      
-      // Settle on colombo initially on mobile
-      setTimeout(() => {
-        const colomboPanel = document.querySelector('.city-panel[data-city="colombo"]');
-        if (colomboPanel) {
-          colomboPanel.classList.add('active');
-          const colomboPin = pins['colombo'];
-          if (colomboPin) {
-            colomboPin.userData.active = true;
-            gsap.to(colomboPin.scale, { x: 1.15, y: 1.15, z: 1.15, duration: 0.65 });
-          }
-          focusOnCity('colombo');
-          highlightProvince('western');
-        }
-      }, 500);
-    }
-  }
+  document.addEventListener("island-city", event => selectCity(event.detail));
+  selectCity(document.querySelector(".city-panel.active")?.dataset.city || "colombo");
 
   // Resize listener
   window.addEventListener('resize', () => {

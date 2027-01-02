@@ -184,7 +184,7 @@ function initItineraryPlanner() {
           route: route.join(' -> ')
         });
         
-        window.location.href = `contact.html?${queryParams.toString()}`;
+        window.location.href = `contact.php?${queryParams.toString()}`;
       }
     });
   }
@@ -224,15 +224,15 @@ function initItineraryPlanner() {
         : ['Colombo', 'Kandy', 'Sigiriya', 'Jaffna', 'Trincomalee', 'Colombo'];
     } else if (vibe === 'adventure') {
       return d <= 5
-        ? ['Colombo', 'Ella', 'Galle', 'Colombo']
-        : ['Colombo', 'Kandy', 'Ella', 'Yala Safari', 'Galle', 'Colombo'];
+        ? ['Colombo', 'Ella', 'Downsouth', 'Colombo']
+        : ['Colombo', 'Kandy', 'Ella', 'Yala Safari', 'Downsouth', 'Colombo'];
     } else if (vibe === 'wildlife') {
       return d <= 5
-        ? ['Colombo', 'Yala Safari', 'Galle', 'Colombo']
+        ? ['Colombo', 'Yala Safari', 'Downsouth', 'Colombo']
         : ['Colombo', 'Kandy', 'Sigiriya', 'Ella', 'Yala Safari', 'Mirissa Beach', 'Colombo'];
     } else { // wellness
       return d <= 5
-        ? ['Colombo', 'Wadduwa Retreat', 'Galle', 'Colombo']
+        ? ['Colombo', 'Wadduwa Retreat', 'Downsouth', 'Colombo']
         : ['Colombo', 'Kandy', 'Ella Hills', 'Southern Coast Wellness', 'Colombo'];
     }
   }

@@ -13,8 +13,8 @@ const TOUR_PACKAGES = [
     basePrice: 1499,
     difficulty: 'Moderate',
     theme: 'Classic',
-    description: 'Our flagship 10-day private itinerary. Combines ancient cultural triangles, the tea train ride through mist-filled Ella, leopards in Yala Safari, and a sunset bastions walk in Galle Fort.',
-    route: ['Colombo', 'Kandy', 'Sigiriya', 'Ella', 'Yala', 'Galle', 'Colombo'],
+    description: 'Our flagship 10-day private itinerary. Combines ancient cultural triangles, the tea train ride through mist-filled Ella, leopards in Yala Safari, and a sunset bastions walk in Downsouth Fort.',
+    route: ['Colombo', 'Kandy', 'Sigiriya', 'Ella', 'Yala', 'Downsouth', 'Colombo'],
     itinerary: [
       { day: 1, title: 'Welcome to Sri Lanka (Colombo arrival)', content: 'Your private English-speaking driver greets you at Colombo Airport. Transfer to your luxury beachfront hotel, settle in, and enjoy a fresh King Coconut drink while resting from your flight.' },
       { day: 2, title: 'Historical Kandy Temple & Lake Walk', content: 'Drive into the foothills to Kandy. Tour the sacred Temple of the Sacred Tooth Relic, stroll Kandy Lake, and see a traditional Kandyan fire-walking dance performance.' },
@@ -22,7 +22,7 @@ const TOUR_PACKAGES = [
       { day: 4, title: 'Highland Train Ride to Ella', content: 'Board the vintage carriage for the Kandy-Ella railway line, crossing high brick viaducts, tea estates, and misty mountain tunnels. Settle in Ella.' },
       { day: 5, title: "Little Adam's Peak & Nine Arch Bridge", content: "Trek to Little Adam's Peak for sunrise views, walk along the Nine Arch Bridge, and enjoy a local cooking class in the village." },
       { day: 6, title: 'Deep Wilds Yala Safari Jeep', content: 'Travel down the mountains to Yala. Take an afternoon safari in a private open-top 4x4 jeep to spot leopards, elephants, and crocodiles.' },
-      { day: 7, title: 'Galle Fort & Surf Beaches (Days 7-9)', content: 'Transfer to Galle. Wander the colonial streets of Dutch Fort, stroll along the ocean ramparts, and spend days relaxing on Mirissa\'s beaches.' },
+      { day: 7, title: 'Downsouth Fort & Surf Beaches (Days 7-9)', content: 'Transfer to Downsouth. Wander the colonial streets of Dutch Fort, stroll along the ocean ramparts, and spend days relaxing on Mirissa\'s beaches.' },
       { day: 10, title: 'Colombo City & Departure', content: 'Drive back to Colombo for shopping and city sights before heading to the airport for your flight back home. Safe travels!' }
     ],
     inclusions: [
@@ -79,10 +79,10 @@ const TOUR_PACKAGES = [
     difficulty: 'Active',
     theme: 'Adventure',
     description: 'Designed for active travelers. Surf Weligama breaks, hike hidden peaks in Ella, raft down Kitulgala rapids, and snorkel Pigeon Island coral reefs.',
-    route: ['Weligama', 'Galle Fort', 'Kitulgala', 'Ella', 'Trincomalee', 'Colombo'],
+    route: ['Weligama', 'Downsouth Fort', 'Kitulgala', 'Ella', 'Trincomalee', 'Colombo'],
     itinerary: [
       { day: 1, title: 'Arrival & Coastal Surf Weligama', content: 'Arrive and head directly to Weligama. Settle into your beach hostel/resort. Enjoy an afternoon beginner-friendly surf lesson.' },
-      { day: 2, title: 'Galle Fort Snorkeling & Diving', content: 'Take a morning dive/snorkel to Galle\'s historic shipwrecks. Walk Fort ramparts and explore street cafes in the evening.' },
+      { day: 2, title: 'Downsouth Fort Snorkeling & Diving', content: 'Take a morning dive/snorkel to Downsouth\'s historic shipwrecks. Walk Fort ramparts and explore street cafes in the evening.' },
       { day: 3, title: 'Whitewater Rafting Kitulgala', content: 'Drive to Kitulgala, the adventure capital. Raft down white-water rapids of the Kelani River and hike jungle waterfalls.' },
       { day: 4, title: 'Hiking peaks in Ella', content: 'Transfer to Ella. Hike the steep trails up Ella Rock and zip-line over the tea valleys.' },
       { day: 5, title: 'Trincomalee Beach & Hot Springs', content: 'Drive north to Trincomalee. Settle on Nilaveli Beach, visit Swami Rock temples, and bathe in Kanniya hot wells.' },
@@ -178,11 +178,11 @@ const TOUR_PACKAGES = [
     difficulty: 'Relaxed',
     theme: 'Beaches',
     description: 'A relaxing sun-drenched itinerary along the golden beaches of the south coast, focused on marine life, water sports, and seaside dining.',
-    route: ['Colombo', 'Bentota', 'Galle', 'Mirissa', 'Tangalle', 'Colombo'],
+    route: ['Colombo', 'Bentota', 'Downsouth', 'Mirissa', 'Tangalle', 'Colombo'],
     itinerary: [
       { day: 1, title: 'Colombo to Bentota Beach Resort', content: 'Arrive and transfer to Bentota. Settle into your beachfront resort and watch a glorious golden sunset over the Indian Ocean.' },
       { day: 2, title: 'Madu River Safari & Turtle Hatchery', content: 'Glide through mangrove tunnels on a boat safari in Madu River. Visit a local sea turtle sanctuary to release baby turtles.' },
-      { day: 3, title: 'Historic Galle Fort & Coastal Walk', content: 'Travel to Galle. Tour the UNESCO-listed Dutch Fort, browse boutiques, and walk the sea-facing ramparts.' },
+      { day: 3, title: 'Historic Downsouth Fort & Coastal Walk', content: 'Travel to Downsouth. Tour the UNESCO-listed Dutch Fort, browse boutiques, and walk the sea-facing ramparts.' },
       { day: 4, title: 'Transfer to Mirissa Beach', content: 'Drive to Mirissa. Settle in and enjoy sunset drinks at coconut tree hill, followed by dinner on the beach.' },
       { day: 5, title: 'Whale & Dolphin Watching Excursion', content: 'Take an early morning cruise into the deep ocean to spot blue whales, sperm whales, and spinning dolphins.' },
       { day: 6, title: 'Tangalle Secluded Beach Retreat', content: 'Head further south to Tangalle, known for quiet bays and wild ocean views. Relax at your luxury villa.' },
@@ -335,6 +335,19 @@ function initPackagesSystem() {
   if (difficultyFilter) difficultyFilter.addEventListener('change', applyFilters);
   if (sortSelect) sortSelect.addEventListener('change', applyFilters);
 
+  // Apply the homepage search before rendering the custom controls.
+  const params = new URLSearchParams(location.search);
+  const destination = params.get('dest')?.toLowerCase();
+  if (searchInput && ['sigiriya','kandy','ella','galle','downsouth','yala','trinco','jaffna'].includes(destination)) {
+    searchInput.value = ['galle','downsouth'].includes(destination) ? 'Downsouth' : destination;
+  }
+  const themeOption = Array.from(themeFilter.options).find(o => o.value.toLowerCase() === params.get('vibe'));
+  if (themeOption) themeFilter.value = themeOption.value;
+  if (['5','7','10'].includes(params.get('duration'))) {
+    durationSlider.value = params.get('duration');
+    durationVal.textContent = durationSlider.value + ' Days';
+  }
+
   // Parse URL hash for landing links (e.g. #culture, #pearl)
   const initialHash = window.location.hash.replace('#', '');
   if (initialHash) {
@@ -365,7 +378,7 @@ function applyFilters() {
   const priceSlider = document.getElementById('filter-price');
   const sortSelect = document.getElementById('filter-sort');
 
-  const query = searchInput ? searchInput.value.toLowerCase().trim() : '';
+  const query = searchInput ? searchInput.value.toLowerCase().trim().replace(/\bgalle\b/g, 'downsouth') : '';
   const theme = themeFilter ? themeFilter.value : 'all';
   const difficulty = difficultyFilter ? difficultyFilter.value : 'all';
   const maxDuration = durationSlider ? parseInt(durationSlider.value) : 15;
@@ -434,7 +447,8 @@ function renderFilterChips(query, theme, difficulty, maxDuration, maxPrice) {
     activeCount++;
     const chip = document.createElement('div');
     chip.className = 'filter-chip';
-    chip.innerHTML = `${label} <button class="chip-clear">&times;</button>`;
+    chip.textContent = label + ' ';
+    chip.insertAdjacentHTML('beforeend', '<button class="chip-clear" aria-label="Clear filter">&times;</button>');
     chip.querySelector('.chip-clear').addEventListener('click', onClear);
     container.appendChild(chip);
   };
@@ -691,7 +705,7 @@ function renderPackagesList() {
         </div>
         
         <div class="calculator-ctas">
-          <a href="contact.html" class="btn btn-gold book-pkg-btn" style="width: 100%;">Book Private Trip <i class="fa-solid fa-calendar-check"></i></a>
+          <a href="contact.php" class="btn btn-gold book-pkg-btn" style="width: 100%;">Book Private Trip <i class="fa-solid fa-calendar-check"></i></a>
           <a href="https://wa.me/94716524804" class="btn btn-ghost whatsapp-pkg-btn" target="_blank" style="width: 100%;"><i class="fa-brands fa-whatsapp"></i> WhatsApp Inquiry</a>
         </div>
       </div>
@@ -819,7 +833,7 @@ function initCardInteractivity(card) {
         addons: selectedAddonsList.join(', ') || 'None',
         amount: `$${totalCost.toLocaleString()}`
       });
-      bookBtn.href = `contact.html?${bookingParams.toString()}`;
+      bookBtn.href = `contact.php?${bookingParams.toString()}`;
     }
 
     if (whatsappBtn) {
@@ -965,6 +979,11 @@ function convertSelectsToCustomDropdowns(parentContainer = document) {
       optionsContainer.appendChild(customOption);
     });
 
+    select.addEventListener('change', () => {
+      triggerText.textContent = select.selectedOptions[0].text;
+      Array.from(optionsContainer.children).forEach((item, i) =>
+        item.classList.toggle('selected', i === select.selectedIndex));
+    });
     wrapper.appendChild(optionsContainer);
     select.parentNode.insertBefore(wrapper, select.nextSibling);
 

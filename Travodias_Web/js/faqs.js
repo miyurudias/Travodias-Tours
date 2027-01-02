@@ -1030,18 +1030,7 @@ function initChecklist() {
     <!-- Branded Header -->
     <header class="download-header">
       <div class="logo-container">
-        <svg class="logo-img" viewBox="0 0 100 100">
-          <circle cx="50" cy="50" r="45" stroke="#c8a020" stroke-width="2" fill="none" stroke-dasharray="6,4" />
-          <circle cx="50" cy="50" r="32" fill="none" stroke="#c8a020" stroke-width="1.5" opacity="0.5" />
-          <path d="M50,22 C58,35 62,45 50,78 C38,45 42,35 50,22 Z" fill="#c8a020" />
-          <path d="M50,22 C48,45 49,60 50,78" stroke="#0d1625" stroke-width="1.5" fill="none" />
-          <path d="M25,68 Q37.5,62 50,68 T75,68" stroke="#0e8a50" stroke-width="3" fill="none" />
-          <path d="M20,76 Q35,70 50,76 T80,76" stroke="#0c82ab" stroke-width="2" fill="none" />
-        </svg>
-        <div style="text-align: left;">
-          <h1 class="logo-text">TRAVOD<span>IAS</span></h1>
-          <span class="logo-sub">Tours &amp; Travels</span>
-        </div>
+        <img src="assets/logo/travodias.svg" class="brand-lockup" alt="Travodias Tours &amp; Travels" width="202" height="59">
       </div>
       <div class="header-title">Ceylon Packing Checklist</div>
     </header>
@@ -1113,15 +1102,7 @@ function initChecklist() {
     <!-- Branded Footer -->
     <footer class="download-footer">
       <div class="logo-container">
-        <svg class="logo-img" viewBox="0 0 100 100" width="30" height="30">
-          <circle cx="50" cy="50" r="45" stroke="#c8a020" stroke-width="2" fill="none" stroke-dasharray="6,4" />
-          <circle cx="50" cy="50" r="32" fill="none" stroke="#c8a020" stroke-width="1.5" opacity="0.5" />
-          <path d="M50,22 C58,35 62,45 50,78 C38,45 42,35 50,22 Z" fill="#c8a020" />
-          <path d="M50,22 C48,45 49,60 50,78" stroke="#0d1625" stroke-width="1.5" fill="none" />
-          <path d="M25,68 Q37.5,62 50,68 T75,68" stroke="#0e8a50" stroke-width="3" fill="none" />
-          <path d="M20,76 Q35,70 50,76 T80,76" stroke="#0c82ab" stroke-width="2" fill="none" />
-        </svg>
-        <span class="logo-text" style="font-size: 18px;">TRAVOD<span>IAS</span></span>
+        <img src="assets/logo/travodias.svg" class="brand-lockup" alt="Travodias Tours &amp; Travels" width="202" height="59">
       </div>
       <p>© 2026 Travodias Tours &amp; Travels. All Rights Reserved. | Explore more at <a href="https://travodiastours.com" target="_blank">travodiastours.com</a></p>
     </footer>

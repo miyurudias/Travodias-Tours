@@ -5,7 +5,7 @@
 
 require_once __DIR__ . '/config.php';
 
-// Unset all session variables
+requireMethod('POST');
 $_SESSION = [];
 
 // Destroy session cookie

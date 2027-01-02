@@ -1,51 +1,29 @@
-/* ──────────────────────────────────────────────────────────────────────────
-   TRAVODIAS TOURS & TRAVELS — GSAP ENTRANCE & SCROLL TRIGGERS
-   ────────────────────────────────────────────────────────────────────────── */
-
+/* Reveal content once. Without observer support everything stays visible. */
 document.addEventListener('DOMContentLoaded', () => {
-  initEntranceAnimations();
+  if (window.gsap && window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
+  if (!window.IntersectionObserver || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      observer.unobserve(entry.target);
+      if (!entry.target.matches(':focus-within')) entry.target.classList.add('in-view');
+    }
+  }, { rootMargin: '0px 0px -4% 0px' });
+
+  // Only observe the small content groups, never a whole scrolling page.
+  const groups = document.querySelectorAll(
+    '.inner-title-wrap, .sec-hdr, .end-trip, .trust-item, .featured-pkg-card, .reasons article, .post-row .print, .hero-collage .collage-item'
+  );
+  for (const el of groups) {
+    if (el.matches('.trust-item, .featured-pkg-card, article, .print, .collage-item')) {
+      const order = Array.from(el.parentElement.children).indexOf(el);
+      el.style.setProperty('--reveal-delay', Math.min(order, 4) * 55 + 'ms');
+    }
+    observer.observe(el);
+  }
+  document.querySelectorAll('section .ribbon:not(.spotlight .ribbon)').forEach(label => {
+    observer.observe(label);
+    if (label.nextElementSibling?.matches('h2')) observer.observe(label.nextElementSibling);
+  });
 });
-
-function initEntranceAnimations() {
-  if (typeof gsap === 'undefined') return;
-
-  const tl = gsap.timeline({ delay: 0.3 });
-  if (document.querySelector('.hero-pill')) {
-    tl.to('.hero-pill', { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' })
-      .to('.hero-title', { opacity: 1, y: 0, duration: 1.0, ease: 'power3.out' }, '-=0.45')
-      .to('.hero-tagline', { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }, '-=0.55')
-      .to('.hero-description', { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }, '-=0.45')
-      .to('.hero-buttons', { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' }, '-=0.4');
-  }
-
-  if (typeof ScrollTrigger !== 'undefined') {
-    gsap.registerPlugin(ScrollTrigger);
-    
-    // Destinations page row fade-in-up animations
-    document.querySelectorAll('.dest-detail-row').forEach(row => {
-      gsap.fromTo(row, 
-        { opacity: 0, y: 45 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 1.0,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: row,
-            start: 'top 85%',
-            toggleActions: 'play none none none'
-          }
-        }
-      );
-    });
-    
-    document.querySelectorAll('.sec-hdr.animated').forEach(header => {
-      ScrollTrigger.create({
-        trigger: header,
-        start: 'top 85%',
-        once: true,
-        onEnter: () => header.classList.add('visible')
-      });
-    });
-  }
-}

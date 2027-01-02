@@ -9,8 +9,8 @@ $error = '';
 $success = '';
 
 // Handle Delete Admin
-if (isset($_GET['action']) && $_GET['action'] === 'delete') {
-    $id = (int)($_GET['id'] ?? 0);
+if (isset($_POST['action']) && $_POST['action'] === 'delete') {
+    $id = (int)($_POST['id'] ?? 0);
     if ($id) {
         if ($id === (int)$_SESSION['admin_id']) {
             $error = 'Self-deletion is forbidden. You cannot delete your own active administrator account.';
@@ -23,7 +23,7 @@ if (isset($_GET['action']) && $_GET['action'] === 'delete') {
 }
 
 // Handle Form Submission
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['form_action'])) {
     $action = $_POST['form_action'] ?? '';
     $id = (int)($_POST['id'] ?? 0);
     $username = trim($_POST['username'] ?? '');
@@ -33,7 +33,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Sanitize username
     $username = preg_replace('/[^a-zA-Z0-9_]/', '', $username);
     
-    if (empty($username) || empty($email)) {
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 100 || strlen($username) > 50) {
+        $error = 'Enter a valid username and email.';
+    } elseif ($password !== '' && (strlen($password) < 15 || strlen($password) > 72)) {
+        $error = 'Use a password between 15 and 72 bytes.';
+    } elseif (empty($username) || empty($email)) {
         $error = 'Please fill in all required fields';
     } else {
         if ($action === 'add') {
@@ -115,13 +119,13 @@ require_once __DIR__ . '/header.php';
     <button class="modal-close" onclick="hideForm()"><i class="fa-solid fa-xmark"></i></button>
   </div>
   
-  <form action="users.php" method="POST" class="form-grid" style="max-width: 500px;">
+  <form action="users.php" method="POST" class="form-grid" style="max-width: 500px;"><?= csrfField() ?>
     <input type="hidden" name="form_action" id="form_action" value="add">
     <input type="hidden" name="id" id="user_id" value="">
     
     <div class="form-group-full">
       <label for="username">Username * (letters, numbers, underscore only)</label>
-      <input type="text" name="username" id="user_username" class="form-control" placeholder="e.g. travo_miyuru" required autocomplete="off">
+      <input type="text" name="username" id="user_username" class="form-control" placeholder="e.g. tour_manager" required autocomplete="off">
     </div>
     
     <div class="form-group-full">
@@ -181,10 +185,10 @@ require_once __DIR__ . '/header.php';
                 </button>
                 
                 <?php if ((int)$adm['id'] !== (int)$_SESSION['admin_id']): ?>
-                  <a href="users.php?action=delete&id=<?php echo $adm['id']; ?>" class="btn btn-danger" style="padding: 6px 10px;" 
+                  <form method="POST" action="users.php" style="display:inline"><?= csrfField() ?><input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="<?= (int)$adm['id'] ?>"><button type="submit" aria-label="Delete" class="btn btn-danger" style="padding: 6px 10px;" 
                      onclick="return confirm('Are you sure you want to delete this administrator account?')">
                     <i class="fa-solid fa-trash-can"></i>
-                  </a>
+                  </button></form>
                 <?php else: ?>
                   <button class="btn btn-danger" style="padding: 6px 10px; opacity: 0.4; cursor: not-allowed;" title="Self-deletion disabled" disabled>
                     <i class="fa-solid fa-trash-can"></i>

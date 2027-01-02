@@ -37,7 +37,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['category_action'])) {
                 $success = 'Category renamed successfully';
             } catch (PDOException $e) {
                 $pdo->rollBack();
-                $error = 'Error renaming category: ' . $e->getMessage();
+                $error = 'Error renaming category: ';
             }
         }
     } elseif ($cat_action === 'delete') {
@@ -54,7 +54,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['category_action'])) {
                 $success = 'Category deleted successfully';
             } catch (PDOException $e) {
                 $pdo->rollBack();
-                $error = 'Error deleting category: ' . $e->getMessage();
+                $error = 'Error deleting category: ';
             }
         }
     }
@@ -64,27 +64,9 @@ $error = '';
 $success = '';
 
 // Handle Delete Moment
-if (isset($_GET['action']) && $_GET['action'] === 'delete') {
-    $id = (int)($_GET['id'] ?? 0);
+if (isset($_POST['action']) && $_POST['action'] === 'delete') {
+    $id = (int)($_POST['id'] ?? 0);
     if ($id) {
-        $stmt = $pdo->prepare("SELECT `image_path` FROM `moments` WHERE `id` = ?");
-        $stmt->execute([$id]);
-        $image = $stmt->fetchColumn();
-        
-        if ($image && file_exists(__DIR__ . '/../' . $image)) {
-            // Protect seeder default files
-            if (strpos($image, 'assets/sigiriya_rock.png') === false && 
-                strpos($image, 'assets/ella_train.png') === false &&
-                strpos($image, 'assets/tuktuk_adventure.png') === false &&
-                strpos($image, 'assets/local_tea_moment.png') === false &&
-                strpos($image, 'assets/lankan_hoppers.png') === false &&
-                strpos($image, 'assets/yala_leopard.png') === false &&
-                strpos($image, 'assets/galle_lighthouse.png') === false &&
-                strpos($image, 'assets/trinco_beach.png') === false) {
-                unlink(__DIR__ . '/../' . $image);
-            }
-        }
-        
         $stmt = $pdo->prepare("DELETE FROM `moments` WHERE `id` = ?");
         $stmt->execute([$id]);
         $success = 'Moment deleted successfully';
@@ -92,7 +74,7 @@ if (isset($_GET['action']) && $_GET['action'] === 'delete') {
 }
 
 // Handle Add/Edit Form
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['form_action'])) {
     $action = $_POST['form_action'] ?? '';
     $id = (int)($_POST['id'] ?? 0);
     $slug = strtolower(preg_replace('/[^a-zA-Z0-9-]/', '', $_POST['slug'] ?? ''));
@@ -126,34 +108,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (empty($slug) || empty($title) || empty($tag) || empty($quote) || empty($user_name)) {
         $error = 'Please fill in all required fields';
     } else {
-        $image_path = $_POST['existing_image'] ?? '';
-        
-        // Handle Image Upload
-        if (isset($_FILES['image']) && $_FILES['image']['error'] === UPLOAD_ERR_OK) {
-            $fileTmpPath = $_FILES['image']['tmp_name'];
-            $fileName = $_FILES['image']['name'];
-            $fileExtension = strtolower(pathinfo($fileName, PATHINFO_EXTENSION));
-            
-            $allowedExtensions = ['jpg', 'jpeg', 'png', 'webp'];
-            if (in_array($fileExtension, $allowedExtensions)) {
-                $newFileName = 'moment_' . $slug . '.' . $fileExtension;
-                $uploadFileDir = __DIR__ . '/../assets/';
-                
-                if (!is_dir($uploadFileDir)) {
-                    mkdir($uploadFileDir, 0755, true);
-                }
-                
-                $dest_path = $uploadFileDir . $newFileName;
-                if (move_uploaded_file($fileTmpPath, $dest_path)) {
-                    $image_path = 'assets/' . $newFileName;
-                } else {
-                    $error = 'Failed to move uploaded file';
-                }
-            } else {
-                $error = 'Invalid image file format. Allowed formats: JPG, JPEG, PNG, WEBP';
-            }
+        require_once __DIR__.'/upload.php';
+        $existing = '';
+        if ($action === 'edit') {
+            $lookup = $pdo->prepare('SELECT image_path FROM moments WHERE id = ?');
+            $lookup->execute([$id]);
+            $existing = (string)$lookup->fetchColumn();
         }
-        
+        $image_path = savePhoto($existing);
+
         if (empty($error)) {
             if ($action === 'add') {
                 $check = $pdo->prepare("SELECT COUNT(*) FROM `moments` WHERE `slug` = ?");
@@ -226,7 +189,7 @@ require_once __DIR__ . '/header.php';
     <button class="modal-close" onclick="hideForm()"><i class="fa-solid fa-xmark"></i></button>
   </div>
   
-  <form action="moments.php" method="POST" enctype="multipart/form-data" class="form-grid">
+  <form action="moments.php" method="POST" enctype="multipart/form-data" class="form-grid"><?= csrfField() ?>
     <input type="hidden" name="form_action" id="form_action" value="add">
     <input type="hidden" name="id" id="moment_id" value="">
     <input type="hidden" name="existing_image" id="moment_existing_image" value="">
@@ -348,10 +311,10 @@ require_once __DIR__ . '/header.php';
                         onclick="showEditForm(<?php echo htmlspecialchars(json_encode($mom), ENT_QUOTES, 'UTF-8'); ?>)">
                   <i class="fa-solid fa-pen-to-square"></i> Edit
                 </button>
-                <a href="moments.php?action=delete&id=<?php echo $mom['id']; ?>" class="btn btn-danger" style="padding: 6px 10px;" 
+                <form method="POST" action="moments.php" style="display:inline"><?= csrfField() ?><input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="<?= (int)$mom['id'] ?>"><button type="submit" aria-label="Delete" class="btn btn-danger" style="padding: 6px 10px;" 
                    onclick="return confirm('Are you sure you want to delete this traveler moment?')">
                   <i class="fa-solid fa-trash-can"></i>
-                </a>
+                </button></form>
               </div>
             </td>
           </tr>
@@ -390,7 +353,7 @@ require_once __DIR__ . '/header.php';
                     <i class="fa-solid fa-pen-to-square"></i> Rename
                   </button>
                   <?php if ($cat !== 'general'): ?>
-                    <form action="moments.php" method="POST" style="display: inline;" onsubmit="return confirm('Are you sure you want to delete this category? All photo journal posts in this category will be reset to \'general\'.')">
+                    <form action="moments.php" method="POST" style="display: inline;" onsubmit="return confirm('Are you sure you want to delete this category? All photo journal posts in this category will be reset to \'general\'.')"><?= csrfField() ?>
                       <input type="hidden" name="category_action" value="delete">
                       <input type="hidden" name="category_name" value="<?php echo htmlspecialchars($cat); ?>">
                       <button type="submit" class="btn btn-danger" style="padding: 4px 6px;" title="Delete Category">
@@ -412,7 +375,7 @@ require_once __DIR__ . '/header.php';
     <h2 class="card-title" style="margin-bottom: 15px;"><i class="fa-solid fa-plus-circle" style="color: var(--gold);"></i> Create Category</h2>
     <p class="card-subtitle" style="margin-bottom: 20px;">Define a new custom category for traveler journal moments.</p>
     
-    <form action="moments.php" method="POST" style="display: flex; flex-direction: column; gap: 15px;">
+    <form action="moments.php" method="POST" style="display: flex; flex-direction: column; gap: 15px;"><?= csrfField() ?>
       <input type="hidden" name="category_action" value="add">
       <div class="form-group-full">
         <label>Category Name *</label>

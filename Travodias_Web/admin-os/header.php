@@ -24,8 +24,11 @@ $current_page = basename($_SERVER['PHP_SELF']);
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Travodias Tours — Admin Console</title>
-  <link rel="stylesheet" href="admin-style.css">
+  <link rel="stylesheet" href="admin-style.css?v=travodias2">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon/favicon.svg?v=round3">
+  <script src="../js/time.js"></script>
+  <link rel="stylesheet" href="../css/button-states.css">
 </head>
 <body>
 
@@ -33,13 +36,12 @@ $current_page = basename($_SERVER['PHP_SELF']);
     
     <!-- Sidebar navigation -->
     <aside class="admin-sidebar">
-      <a href="../index.html" class="sidebar-logo-container" style="display: flex; align-items: center; gap: 12px; margin-bottom: 40px; text-decoration: none;">
-        <img src="../assets/logo.svg" alt="Travodias Logo" style="width: 38px; height: 38px;">
-        <div style="display: flex; flex-direction: column;">
-          <h1 style="font-family: var(--font-sans); font-size: 1.2rem; font-weight: 800; letter-spacing: 1px; color: var(--text-primary); margin: 0; line-height: 1.1;">TRAVOD<span style="color: var(--gold);">IAS</span></h1>
-          <span style="font-family: var(--font-sans); font-size: 0.65rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-muted); font-weight: 600;">Tours &amp; Travels</span>
-        </div>
-      </a>
+      <div class="brand-row">
+        <a href="../index.php"><img src="../assets/logo/travodias.svg" alt="Travodias Tours &amp; Travels"></a>
+        <button type="button" class="theme-toggle" aria-label="Toggle theme"><i aria-hidden="true"></i></button>
+        <button class="menu-switch" type="button" aria-controls="admin-navigation" aria-expanded="false">Menu</button>
+      </div>
+      <nav id="admin-navigation" aria-label="Administration">
       
       <ul class="sidebar-nav">
         <li class="sidebar-nav-item <?php echo $current_page == 'index.php' ? 'active' : ''; ?>">
@@ -86,9 +88,9 @@ $current_page = basename($_SERVER['PHP_SELF']);
       
       <div class="sidebar-footer">
         <div style="margin-bottom: 15px;">
-          <a href="logout.php" class="btn btn-danger" style="width: 100%; padding: 10px; font-size: 0.85rem;">
+          <form method="POST" action="logout.php"><?= csrfField() ?><button type="submit" class="btn btn-danger" style="width: 100%; padding: 10px; font-size: 0.85rem;">
             <i class="fa-solid fa-right-from-bracket"></i> Sign Out
-          </a>
+          </button></form>
         </div>
         
         <div class="admin-profile">
@@ -101,7 +103,18 @@ $current_page = basename($_SERVER['PHP_SELF']);
           </div>
         </div>
       </div>
+      </nav>
     </aside>
+    <script>
+      const adminMenu = document.querySelector('.menu-switch');
+      adminMenu.addEventListener('click', () => {
+        const open = adminMenu.getAttribute('aria-expanded') !== 'true';
+        adminMenu.setAttribute('aria-expanded', String(open));
+        adminMenu.textContent = open ? 'Close' : 'Menu';
+        document.getElementById('admin-navigation').classList.toggle('expanded', open);
+      });
+      document.querySelector('.sidebar-nav-item.active a')?.setAttribute('aria-current', 'page');
+    </script>
     
     <!-- Main Content Area -->
     <main class="admin-main">

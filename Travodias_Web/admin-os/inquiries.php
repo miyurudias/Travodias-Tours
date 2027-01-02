@@ -6,9 +6,9 @@
 require_once __DIR__ . '/db.php';
 
 // Handle Action: Status Update
-if (isset($_GET['action']) && $_GET['action'] === 'update_status') {
-    $id = (int)($_GET['id'] ?? 0);
-    $status = $_GET['status'] ?? '';
+if (isset($_POST['action']) && $_POST['action'] === 'update_status') {
+    $id = (int)($_POST['id'] ?? 0);
+    $status = $_POST['status'] ?? '';
     
     $validStatuses = ['New', 'In Progress', 'Contacted', 'Closed'];
     if ($id && in_array($status, $validStatuses)) {
@@ -20,8 +20,8 @@ if (isset($_GET['action']) && $_GET['action'] === 'update_status') {
 }
 
 // Handle Action: Delete Inquiry
-if (isset($_GET['action']) && $_GET['action'] === 'delete') {
-    $id = (int)($_GET['id'] ?? 0);
+if (isset($_POST['action']) && $_POST['action'] === 'delete') {
+    $id = (int)($_POST['id'] ?? 0);
     if ($id) {
         $stmt = $pdo->prepare("DELETE FROM `inquiries` WHERE `id` = ?");
         $stmt->execute([$id]);
@@ -38,8 +38,8 @@ $query = "SELECT * FROM `inquiries` WHERE 1=1";
 $params = [];
 
 if (!empty($search)) {
-    $query .= " AND (`first_name` LIKE :search OR `last_name` LIKE :search OR `email` LIKE :search OR `phone` LIKE :search OR `reference_code` LIKE :search)";
-    $params['search'] = "%{$search}%";
+    $query .= " AND (`first_name` LIKE :search1 OR `last_name` LIKE :search2 OR `email` LIKE :search3 OR `phone` LIKE :search4 OR `reference_code` LIKE :search5)";
+    for ($i = 1; $i <= 5; $i++) $params["search$i"] = "%{$search}%";
 }
 
 if (!empty($status_filter)) {
@@ -136,19 +136,18 @@ require_once __DIR__ . '/header.php';
                     <i class="fa-solid fa-eye"></i> View
                   </button>
                   
-                  <!-- Status dropdown triggers -->
-                  <select class="form-control" style="padding: 4px 8px; font-size: 0.8rem; height: auto;" 
-                          onchange="location.href='inquiries.php?action=update_status&id=<?php echo $inq['id']; ?>&status=' + this.value">
+                  <form method="POST" action="inquiries.php"><?= csrfField() ?><input type="hidden" name="action" value="update_status"><input type="hidden" name="id" value="<?= (int)$inq['id'] ?>"><select name="status" class="form-control" style="padding: 4px 8px; font-size: 0.8rem; height: auto;" 
+                          onchange="this.form.submit()">
                     <option value="New" <?php echo $inq['status'] === 'New' ? 'selected' : ''; ?>>New</option>
                     <option value="In Progress" <?php echo $inq['status'] === 'In Progress' ? 'selected' : ''; ?>>In Progress</option>
                     <option value="Contacted" <?php echo $inq['status'] === 'Contacted' ? 'selected' : ''; ?>>Contacted</option>
                     <option value="Closed" <?php echo $inq['status'] === 'Closed' ? 'selected' : ''; ?>>Closed</option>
-                  </select>
+                  </select></form>
                   
-                  <a href="inquiries.php?action=delete&id=<?php echo $inq['id']; ?>" class="btn btn-danger" style="padding: 6px 10px;" 
+                  <form method="POST" action="inquiries.php" style="display:inline"><?= csrfField() ?><input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="<?= (int)$inq['id'] ?>"><button type="submit" aria-label="Delete" class="btn btn-danger" style="padding: 6px 10px;" 
                      onclick="return confirm('Are you sure you want to delete this inquiry?')">
                     <i class="fa-solid fa-trash-can"></i>
-                  </a>
+                  </button></form>
                 </div>
               </td>
             </tr>

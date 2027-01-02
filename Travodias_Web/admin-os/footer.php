@@ -1,3 +1,4 @@
+<?php defined('SITE_READY') || exit; ?>
     </main> <!-- /.admin-main -->
   </div> <!-- /.admin-layout -->
 

@@ -77,7 +77,7 @@ function fetchDestinationsAndInit() {
               <div class="dest-detail-humor">
                 <strong><i class="fa-solid fa-book-open"></i> HANDBOOK NOTE &mdash; ${dest.handbook_title}</strong> ${dest.handbook_content}
               </div>
-              <a href="contact.html?interest=${encodeURIComponent(dest.title)}&amp;request=Let%27s+plan+an+excursion+to+${encodeURIComponent(dest.title)}!" class="btn btn-gold" style="align-self: flex-start; margin-top: 14px;">Inquire Excursion <i class="fa-solid fa-chevron-right"></i></a>
+              <a href="contact.php?interest=${encodeURIComponent(dest.title)}&amp;request=Let%27s+plan+an+excursion+to+${encodeURIComponent(dest.title)}!" class="btn btn-gold" style="align-self: flex-start; margin-top: 14px;">Inquire Excursion <i class="fa-solid fa-chevron-right"></i></a>
             </div>
           `;
           grid.appendChild(row);
@@ -244,6 +244,14 @@ function initDestinationsController() {
     });
   });
 
-  // Initial render
-  updateDisplay();
+  function openLinkedDestination() {
+    if (/^#galle$/i.test(location.hash)) history.replaceState(history.state, '', '#downsouth');
+    const row = document.getElementById(location.hash.slice(1));
+    const index = getFilteredRows().indexOf(row);
+    if (index >= 0) currentPage = Math.floor(index / ITEMS_PER_PAGE) + 1;
+    updateDisplay();
+    if (index >= 0) requestAnimationFrame(() => row.scrollIntoView());
+  }
+  window.addEventListener("hashchange", openLinkedDestination);
+  openLinkedDestination();
 }

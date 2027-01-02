@@ -30,24 +30,12 @@ This document details the step-by-step instructions to deploy the Travodias Tour
 
 ---
 
-## Step 3: Configure Database Credentials
-You need to update [config.php](file:///Users/nimnada_nk/Projects/DESIGN%20WORKS/Travodias%20Tours/Travodias_Web/admin-os/config.php) to link the PHP backend to your cPanel database.
+## Step 3 Configure the database
 
-1. Locate the file `admin-os/config.php` in your project folder.
-2. Edit the file (locally or via cPanel File Manager Editor) and configure lines 7–10:
-   ```php
-   // Database Credentials
-   define('DB_HOST', 'localhost'); // Set to 'localhost' (standard on cPanel)
-   define('DB_USER', 'csbodima_travo'); // Replace with your cPanel database username
-   define('DB_PASS', 'YOUR_DB_PASSWORD'); // Replace with your cPanel database user password
-   define('DB_NAME', 'csbodima_travodias'); // Replace with your cPanel database name
-   ```
-3. Save the file.
-
----
+Set TRAVODIAS_DB_HOST, TRAVODIAS_DB_USER, TRAVODIAS_DB_PASS and TRAVODIAS_DB_NAME in the hosting environment. Keep private/ outside the public document root.
 
 ## Step 4: Upload Project Files to cPanel
-1. Compress your entire project folder (`Travodias_Web`) into a single ZIP file (e.g. `travodias.zip`). Ensure `index.html` is at the root of the ZIP file (not nested inside a double folder).
+1. Compress your entire project folder (`Travodias_Web`) into a single ZIP file (e.g. `travodias.zip`). Ensure `index.php` is at the root of the ZIP file (not nested inside a double folder).
 2. In your cPanel dashboard, open the **File Manager**.
 3. Navigate to the root directory for `clients.csbodima.lk` (this is typically inside `public_html/clients` or `public_html/travodias` depending on your subdomain's document root configuration).
 4. Create a new folder named `travodias` in the domain directory if it doesn't already exist. Double-click to open it.
@@ -61,7 +49,4 @@ You need to update [config.php](file:///Users/nimnada_nk/Projects/DESIGN%20WORKS
 1. Open your browser and navigate to:
    - **Main Website:** `http://clients.csbodima.lk/travodias/`
    - **Admin Console:** `http://clients.csbodima.lk/travodias/admin-os/login.php`
-2. Log in using the default credentials:
-   - **Username:** `travo_miyuru`
-   - **Password:** `Travo@2000.MSD`
-3. **IMPORTANT SECURITY ACTION:** Immediately after logging in, go to the **Admin Users** tab in the sidebar, click **Edit** on `travo_miyuru`, and update the password to a secure, private one. Alternatively, register a new administrator account and delete `travo_miyuru`.
+2. For an empty admin table, set TRAVODIAS_ADMIN_USER, TRAVODIAS_ADMIN_EMAIL and TRAVODIAS_ADMIN_PASSWORD in a private terminal with the database environment configured. Run php private/create-admin.php from the project root. Clear the admin variables and sign in with the new account.

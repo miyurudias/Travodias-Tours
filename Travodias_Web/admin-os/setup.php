@@ -106,17 +106,6 @@ function setup_database($pdo) {
         UNIQUE KEY `type_name` (`type`, `name`)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;");
 
-    // Seed default admin
-    $count = $pdo->query("SELECT COUNT(*) FROM `admins`")->fetchColumn();
-    if ($count == 0) {
-        $username = 'travo_miyuru';
-        $password = 'Travo@2000.MSD';
-        $hash = password_hash($password, PASSWORD_DEFAULT);
-        $email = 'miyuru@travodiastours.com';
-        $stmt = $pdo->prepare("INSERT INTO `admins` (`username`, `password_hash`, `email`) VALUES (?, ?, ?)");
-        $stmt->execute([$username, $hash, $email]);
-    }
-
     // Seed default destinations
     $destCount = $pdo->query("SELECT COUNT(*) FROM `destinations`")->fetchColumn();
     if ($destCount == 0) {
@@ -124,10 +113,10 @@ function setup_database($pdo) {
             ['sigiriya', 'heritage', 'Cultural Triangle', 'Sigiriya Lion Rock', 'Rising 200 meters abruptly above the surrounding green plains, Sigiriya is an archaeological masterpiece. Created by King Kasyapa in the 5th century, the citadel features advanced terraced gardens, symmetry pools, historical mirror walls, and towering lion claws carved directly into the bedrock.', 'Monkey Warning', 'The gray langurs and macaque monkeys patrolling the stairs are professional thieves. They do not care about your camera gear; they want your water bottle and sunglasses. Hold onto your belongings!', 'assets/sigiriya_rock.png'],
             ['kandy', 'heritage', 'Central Province', 'Kandy Hill Capital', "As the final capital of the Sinhalese kings, Kandy is the spiritual heartland of Sri Lanka. Set around a peaceful central lake, the city houses the Sri Dalada Maligawa (Temple of the Sacred Tooth Relic), where Buddha's tooth is preserved. It is a center of historical pageants, drumming, and tea gardens.", 'Temple Sarong Fashion', 'Shoes are removed at the gate (beware of hot cobblestones under the sun). Shoulders and knees must be fully covered. If you forget, our driver will happily outfit you in a local sarong that may or may not clash with your shirt.', 'assets/kandy_temple.png'],
             ['ella', 'highlands', 'Uva Highlands', 'Ella Mountain Valley', 'Ella is a mountain village famed for its cooler highlands climate and hiking paths. Key attractions include the colonial brick Nine Arch Bridge (where steam trains roll past tea estates), Ravana Falls, and panoramic ridges like Little Adam\'s Peak and Ella Rock.', 'Train Selfie Alert', 'Hanging out the side of the train carriage is a local tradition for the perfect travel photo. Please hold on with both hands; Ceylon tea branch whipping is surprisingly painful at 30km/h.', 'assets/ella_train.png'],
-            ['galle', 'beaches', 'Southern Province', 'Galle Fort & Coast', 'Galle Fort is a UNESCO-listed walled city originally built by the Portuguese in 1588 and extensively fortified by the Dutch. Today, its cobblestone streets host beautiful colonial villas, art boutiques, jewelry shops, and cafes alongside towering ocean ramparts.', 'Lighthouse Shadows', 'Taking sunset photographs near the iconic white lighthouse is a must. If a local youth offers to dive off the ramparts into the shallow wave rocks for a tip, thank them and decline—we prefer our travelers and locals keeping their limbs intact!', 'assets/galle_fort.png'],
+            ['downsouth', 'beaches', 'Southern Province', 'Downsouth Fort & Coast', 'Downsouth Fort is a UNESCO-listed walled city originally built by the Portuguese in 1588 and extensively fortified by the Dutch. Today, its cobblestone streets host beautiful colonial villas, art boutiques, jewelry shops, and cafes alongside towering ocean ramparts.', 'Lighthouse Shadows', 'Taking sunset photographs near the iconic white lighthouse is a must. If a local youth offers to dive off the ramparts into the shallow wave rocks for a tip, thank them and decline—we prefer our travelers and locals keeping their limbs intact!', 'assets/downsouth_lighthouse.png'],
             ['yala', 'safari', 'Southeast Wilds', 'Yala National Park', 'Yala has one of the highest leopard densities in the world. Its semi-arid scrublands, lagoons, and rocky monoliths run right up to the Indian Ocean, hosting wild elephants, sloth bears, spotted deer, and hundreds of bird species.', 'No Leopard Selfies', 'Do not lean out of your open-top safari jeep to get a closer leopard photo. They look like big sleepy cats, but they are apex predators. Always follow your driver-guide\'s safety instructions.', 'assets/yala_safari.png'],
             ['trinco', 'beaches', 'Eastern Province', 'Trincomalee Beach', 'Trincomalee is a tranquil beach paradise featuring Nilaveli\'s white sands, Pigeon Island\'s coral reefs, and the historic cliffside Koneswaram temple overlooking one of the deepest natural harbors in the world.', 'Pigeon Island Snorkel', 'Fringing coral reefs of Pigeon Island are home to sea turtles and harmless blacktip reef sharks. Do not touch or step on the coral—they are delicate ecosystems that take decades to grow.', 'assets/trinco_beach.png'],
-            ['colombo', 'heritage', 'Western Province', 'Colombo Capital', 'Colombo is the commercial hub of Sri Lanka. It features colonial buildings like the Dutch Hospital alongside modern skyscrapers, bustling markets in Pettah, and beautiful ocean views along Galle Face Green.', 'Tuk-Tuk Grand Prix', 'Three-wheelers are the fastest way to get around Colombo. Ensure you use a metered tuk-tuk, hold onto your bags, and prepare for an exciting ride through chaotic city traffic.', 'assets/colombo_city.png'],
+            ['colombo', 'heritage', 'Western Province', 'Colombo Capital', 'Colombo is the commercial hub of Sri Lanka. It features colonial buildings like the Dutch Hospital alongside modern skyscrapers, bustling markets in Pettah, and beautiful ocean views along the Colombo seafront.', 'Tuk-Tuk Grand Prix', 'Three-wheelers are the fastest way to get around Colombo. Ensure you use a metered tuk-tuk, hold onto your bags, and prepare for an exciting ride through chaotic city traffic.', 'assets/colombo_city.png'],
             ['jaffna', 'heritage', 'Northern Province', 'Jaffna Cultural Capital', 'Jaffna offers a rich cultural experience distinct from the south. Famous for its star-shaped Dutch Fort, vibrant Hindu temples like Nallur Kovil, Delft Island\'s wild horses, and delicious northern crab curries.', 'Nallur Kovil Walk', 'Men must remove their shirts to enter the Nallur Kovil temple grounds. Ensure respect by keeping quiet, turning off cameras, and dressed modestly.', 'assets/jaffna_fort.png']
         ];
         $stmt = $pdo->prepare("INSERT INTO `destinations` (`slug`, `category`, `region`, `title`, `description`, `handbook_title`, `handbook_content`, `image_path`) VALUES (?, ?, ?, ?, ?, ?, ?, ?)");
@@ -142,8 +131,8 @@ function setup_database($pdo) {
         $packages = [
             [
                 'slug' => 'pearl', 'title' => 'Pearl of the Ocean', 'tag' => 'Signature Grand Loop', 'tag_icon' => 'fa-award', 'duration' => 10, 'base_price' => 1499, 'difficulty' => 'Moderate', 'theme' => 'Classic',
-                'description' => 'Our flagship 10-day private itinerary. Combines ancient cultural triangles, the tea train ride through mist-filled Ella, leopards in Yala Safari, and a sunset bastions walk in Galle Fort.',
-                'route' => json_encode(['Colombo', 'Kandy', 'Sigiriya', 'Ella', 'Yala', 'Galle', 'Colombo']),
+                'description' => 'Our flagship 10-day private itinerary. Combines ancient cultural triangles, the tea train ride through mist-filled Ella, leopards in Yala Safari, and a sunset bastions walk in Downsouth Fort.',
+                'route' => json_encode(['Colombo', 'Kandy', 'Sigiriya', 'Ella', 'Yala', 'Downsouth', 'Colombo']),
                 'itinerary' => json_encode([
                     ['day' => 1, 'title' => 'Welcome to Sri Lanka (Colombo arrival)', 'content' => 'Your private English-speaking driver greets you at Colombo Airport. Transfer to your luxury beachfront hotel, settle in, and enjoy a fresh King Coconut drink while resting from your flight.'],
                     ['day' => 2, 'title' => 'Historical Kandy Temple & Lake Walk', 'content' => 'Drive into the foothills to Kandy. Tour the sacred Temple of the Sacred Tooth Relic, stroll Kandy Lake, and see a traditional Kandyan fire-walking dance performance.'],
@@ -151,7 +140,7 @@ function setup_database($pdo) {
                     ['day' => 4, 'title' => 'Highland Train Ride to Ella', 'content' => 'Board the vintage carriage for the Kandy-Ella railway line, crossing high brick viaducts, tea estates, and misty mountain tunnels. Settle in Ella.'],
                     ['day' => 5, 'title' => "Little Adam's Peak & Nine Arch Bridge", 'content' => "Trek to Little Adam's Peak for sunrise views, walk along the Nine Arch Bridge, and enjoy a local cooking class in the village."],
                     ['day' => 6, 'title' => 'Deep Wilds Yala Safari Jeep', 'content' => 'Travel down the mountains to Yala. Take an afternoon safari in a private open-top 4x4 jeep to spot leopards, elephants, and crocodiles.'],
-                    ['day' => 7, 'title' => 'Galle Fort & Surf Beaches (Days 7-9)', 'content' => 'Transfer to Galle. Wander the colonial streets of Dutch Fort, stroll along the ocean ramparts, and spend days relaxing on Mirissa\'s beaches.'],
+                    ['day' => 7, 'title' => 'Downsouth Fort & Surf Beaches (Days 7-9)', 'content' => 'Transfer to Downsouth. Wander the colonial streets of Dutch Fort, stroll along the ocean ramparts, and spend days relaxing on Mirissa\'s beaches.'],
                     ['day' => 10, 'title' => 'Colombo City & Departure', 'content' => 'Drive back to Colombo for shopping and city sights before heading to the airport for your flight back home. Safe travels!']
                 ]),
                 'inclusions' => json_encode(['Private AC Chauffeur Car', 'English-speaking Driver Guide', 'Airport pickup & drop transfers', 'Selected hotel stays + breakfasts', 'Safari jeep, train tickets, admissions']),
@@ -182,10 +171,10 @@ function setup_database($pdo) {
             [
                 'slug' => 'adventure', 'title' => 'Ocean Adventure', 'tag' => 'Active Adventure', 'tag_icon' => 'fa-water', 'duration' => 7, 'base_price' => 899, 'difficulty' => 'Active', 'theme' => 'Adventure',
                 'description' => 'Designed for active travelers. Surf Weligama breaks, hike hidden peaks in Ella, raft down Kitulgala rapids, and snorkel Pigeon Island coral reefs.',
-                'route' => json_encode(['Weligama', 'Galle Fort', 'Kitulgala', 'Ella', 'Trincomalee', 'Colombo']),
+                'route' => json_encode(['Weligama', 'Downsouth Fort', 'Kitulgala', 'Ella', 'Trincomalee', 'Colombo']),
                 'itinerary' => json_encode([
                     ['day' => 1, 'title' => 'Arrival & Coastal Surf Weligama', 'content' => 'Arrive and head directly to Weligama. Settle into your beach hostel/resort. Enjoy an afternoon beginner-friendly surf lesson.'],
-                    ['day' => 2, 'title' => 'Galle Fort Snorkeling & Diving', 'content' => 'Take a morning dive/snorkel to Galle\'s historic shipwrecks. Walk Fort ramparts and explore street cafes in the evening.'],
+                    ['day' => 2, 'title' => 'Downsouth Fort Snorkeling & Diving', 'content' => 'Take a morning dive/snorkel to Downsouth\'s historic shipwrecks. Walk Fort ramparts and explore street cafes in the evening.'],
                     ['day' => 3, 'title' => 'Whitewater Rafting Kitulgala', 'content' => 'Drive to Kitulgala, the adventure capital. Raft down white-water rapids of the Kelani River and hike jungle waterfalls.'],
                     ['day' => 4, 'title' => 'Hiking peaks in Ella', 'content' => 'Transfer to Ella. Hike the steep trails up Ella Rock and zip-line over the tea valleys.'],
                     ['day' => 5, 'title' => 'Trincomalee Beach & Hot Springs', 'content' => 'Drive north to Trincomalee. Settle on Nilaveli Beach, visit Swami Rock temples, and bathe in Kanniya hot wells.'],
@@ -242,11 +231,11 @@ function setup_database($pdo) {
             [
                 'slug' => 'beach', 'title' => 'Sun-Kissed Coastlines', 'tag' => 'Beach & Marine Life', 'tag_icon' => 'fa-umbrella-beach', 'duration' => 9, 'base_price' => 1199, 'difficulty' => 'Relaxed', 'theme' => 'Beaches',
                 'description' => 'A relaxing sun-drenched itinerary along the golden beaches of the south coast, focused on marine life, water sports, and seaside dining.',
-                'route' => json_encode(['Colombo', 'Bentota', 'Galle', 'Mirissa', 'Tangalle', 'Colombo']),
+                'route' => json_encode(['Colombo', 'Bentota', 'Downsouth', 'Mirissa', 'Tangalle', 'Colombo']),
                 'itinerary' => json_encode([
                     ['day' => 1, 'title' => 'Colombo to Bentota Beach Resort', 'content' => 'Arrive and transfer to Bentota. Settle into your beachfront resort and watch a glorious golden sunset over the Indian Ocean.'],
                     ['day' => 2, 'title' => 'Madu River Safari & Turtle Hatchery', 'content' => 'Glide through mangrove tunnels on a boat safari in Madu River. Visit a local sea turtle sanctuary to release baby turtles.'],
-                    ['day' => 3, 'title' => 'Historic Galle Fort & Coastal Walk', 'content' => 'Travel to Galle. Tour the UNESCO-listed Dutch Fort, browse boutiques, and walk the sea-facing ramparts.'],
+                    ['day' => 3, 'title' => 'Historic Downsouth Fort & Coastal Walk', 'content' => 'Travel to Downsouth. Tour the UNESCO-listed Dutch Fort, browse boutiques, and walk the sea-facing ramparts.'],
                     ['day' => 4, 'title' => 'Transfer to Mirissa Beach', 'content' => 'Drive to Mirissa. Settle in and enjoy sunset drinks at coconut tree hill, followed by dinner on the beach.'],
                     ['day' => 5, 'title' => 'Whale & Dolphin Watching Excursion', 'content' => 'Take an early morning cruise into the deep ocean to spot blue whales, sperm whales, and spinning dolphins.'],
                     ['day' => 6, 'title' => 'Tangalle Secluded Beach Retreat', 'content' => 'Head further south to Tangalle, known for quiet bays and wild ocean views. Relax at your luxury villa.'],
@@ -295,11 +284,11 @@ function setup_database($pdo) {
         $moments = [
             ['sigiriya', 'culture', 'Sigiriya Fortress', 'fa-landmark', 'Climbing the Citadel', 'Climbed the Lion Rock at 7:00 AM before the heat set in. The monkeys tried to steal our GoPro, but the views from the summit were out of this world!', '🇸🇪', 'Marcus & Lily', 'Stockholm, Sweden', 'assets/sigiriya_rock.png'],
             ['ella-train', 'highlands', 'Ella Highlands', 'fa-train', 'Highland Rail Ride', 'Hanging from the doorway of the blue train winding through the emerald hills of Ella. Pure, unadulterated magic. Strongly recommend booking the observation cabin!', '🇬🇧', 'Emma Watson', 'London, United Kingdom', 'assets/ella_train.png'],
-            ['tuktuk-galle', 'coast', 'Galle Coast', 'fa-truck-monster', 'Tuk-Tuk Coastal Stroll', 'Rented our own green Tuk-Tuk and drove down the Galle coast. Wind in our hair, local music blasting, and coconuts every ten miles.', '🇮🇹', 'Mateo & Sofia', 'Milan, Italy', 'assets/tuktuk_adventure.png'],
+            ['tuktuk-downsouth', 'coast', 'Downsouth Coast', 'fa-truck-monster', 'Tuk-Tuk Coastal Stroll', 'Rented our own green Tuk-Tuk and drove down the Downsouth coast. Wind in our hair, local music blasting, and coconuts every ten miles.', '🇮🇹', 'Mateo & Sofia', 'Milan, Italy', 'assets/tuktuk_adventure.png'],
             ['tea-ella', 'highlands', 'Ella Hills', 'fa-leaf', 'Highland Tea Morning', 'Woke up to early morning mist in the highlands. Drinking fresh hot black tea directly from the estate where it was grown is an experience I will never forget.', '🇯🇵', 'Hiroshi Sato', 'Kyoto, Japan', 'assets/local_tea_moment.png'],
             ['hoppers-kandy', 'culture', 'Kandy Kitchen', 'fa-utensils', 'Egg Hopper Feast', 'Tried egg hoppers with pol sambol on a banana leaf for breakfast. It was so spicy I cried tears of joy. Sri Lankan food is unmatched!', '🇨🇦', 'David Chen', 'Vancouver, Canada', 'assets/lankan_hoppers.png'],
             ['yala-leopard', 'coast', 'Yala Wilderness', 'fa-paw', 'Spotting the Wild Leopard', 'Lucked out on our very first Yala safari jeep run. We spotted a magnificent leopard resting on a rocky ledge. Truly a wild, beautiful memory.', '🇺🇸', 'The Henderson Family', 'New York, USA', 'assets/yala_leopard.png'],
-            ['galle-lighthouse', 'coast', 'Galle Dutch Fort', 'fa-anchor', 'Sunset Rampart Walk', 'Walking along the Dutch Fort ramparts in Galle at sunset. The colonial architecture, ocean waves crashing, and local families playing cricket.', '🇫🇷', 'Claire & Pierre', 'Paris, France', 'assets/galle_lighthouse.png'],
+            ['downsouth-lighthouse', 'coast', 'Downsouth Dutch Fort', 'fa-anchor', 'Sunset Rampart Walk', 'Walking along the Dutch Fort ramparts in Downsouth at sunset. The colonial architecture, ocean waves crashing, and local families playing cricket.', '🇫🇷', 'Claire & Pierre', 'Paris, France', 'assets/downsouth_lighthouse.png'],
             ['trinco-snorkel', 'coast', 'Trincomalee', 'fa-fish', 'Snorkeling Pigeon Island', 'Snorkeled off Pigeon Island in Trinco. We saw sea turtles, blacktip reef sharks, and stunning coral gardens. The water is crystal clear!', '🇦🇺', 'Liam & Sarah', 'Brisbane, Australia', 'assets/trinco_beach.png']
         ];
         $stmt = $pdo->prepare("INSERT INTO `moments` (`slug`, `category`, `tag`, `tag_icon`, `title`, `quote`, `user_avatar`, `user_name`, `user_location`, `image_path`) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");

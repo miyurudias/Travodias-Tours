@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Travodias</title>
+  <defs><clipPath id="badge"><circle cx="32" cy="32" r="31"/></clipPath></defs>
+  <g clip-path="url(#badge)">
+    <circle cx="32" cy="32" r="31" fill="#fff"/>
+    <path fill="#f79400" d="M0 32a32 32 0 0 1 64 0H59a27 25 0 0 0-54 0Z"/>
+    <path fill="#052440" d="M0 39 20 24l6 4 13-14 25 23v27H0Z"/>
+    <path fill="white" d="m5 40 15-12 6 5 13-13 20 18-12-6 2 4-11-8-5 6-3-1-7 5-5-3Z"/>
+    <path fill="white" d="M58 39C32 39 9 45 22 51c7 3 16 3 5 14h9c17-17-14-14-6-19 5-3 17-5 28-7Z"/>
+  </g>
+  <circle cx="32" cy="32" r="30.5" fill="none" stroke="white" stroke-width="1"/>
+</svg>
